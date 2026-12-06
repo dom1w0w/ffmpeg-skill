@@ -1,9 +1,6 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/ffmpeg-skill-horizontal-on-dark.svg">
-    <img src="brand/logo/ffmpeg-skill-horizontal.svg" height="72" alt="ffmpeg-skill">
-  </picture>
-</p>
+# Cutline
+
+> **注:** 7EightMade rebrand of kajisho5/ffmpeg-skill (MIT). Not affiliated with the original author. Original: [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill). Cutline is not published to npm: run it from a clone (`npm link`, or `node bin/install.js ...`).
 
 <p align="center"><b>コーディング AI に、動画編集ソフトを。</b><br>
 Claude Code、Cursor、Codex など MCP クライアントが、手元の FFmpeg で映像を編集し、できたファイルを自分で確かめます。<br>
@@ -11,43 +8,34 @@ Claude Code、Cursor、Codex など MCP クライアントが、手元の FFmpeg
 <a href="SECURITY.md#what-you-install-and-what-it-touches">何がインストールされ、何に触れるか</a></p>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja"><b>ウェブサイト</b></a> ·
   <a href="#quick-start"><b>クイックスタート</b></a> ·
   <a href="docs/use-cases/README.md"><b>使い方の例</b></a> ·
   <a href="docs/demos.md">デモ</a> ·
   <a href="#tools">ツール</a> ·
-  <a href="#mcp">MCP</a> ·
-  <a href="https://www.npmjs.com/package/ffmpeg-skill">npm</a>
+  <a href="#mcp">MCP</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml"><img src="https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/kajisho5/ffmpeg-skill"><img src="https://api.scorecard.dev/projects/github.com/kajisho5/ffmpeg-skill/badge" alt="OpenSSF Scorecard"></a>
-  <a href="https://www.npmjs.com/package/ffmpeg-skill"><img src="https://img.shields.io/npm/v/ffmpeg-skill" alt="npm"></a>
-  <a href="https://www.npmjs.com/package/ffmpeg-skill"><img src="https://img.shields.io/npm/dm/ffmpeg-skill" alt="npm の月間ダウンロード数"></a>
   <a href="#ffmpeg-compatibility"><img src="https://img.shields.io/badge/ffmpeg-6.1%20%7C%207.1%20%7C%208%20%7C%209%20tested-orange" alt="FFmpeg 6.1、7.1、8、9 を CI でテスト"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
-  <a href="https://github.com/sponsors/kajisho5"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="スポンサー"></a>
 </p>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja"><img src="brand/og.png" width="720" alt="ffmpeg-skill v4: 編集し、測り、届ける。ローカルの FFmpeg ツール 41 個、うち 12 個が安定版。作業はエージェントが行います。final.mp4 の測定結果のカード: 59.98 秒、1080x1920、30 fps、-14.0 LUFS、確認済み。"></a>
+  <img src="brand/og.png" width="720" alt="cutline v4: 編集し、測り、届ける。ローカルの FFmpeg ツール 41 個、うち 12 個が安定版。作業はエージェントが行います。final.mp4 の測定結果のカード: 59.98 秒、1080x1920、30 fps、-14.0 LUFS、確認済み。">
 </p>
 
 <p align="center">
-  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="インストール: npx ffmpeg-skill setup"></a>
-  &nbsp;
-  <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja#showcase"><img src="brand/button-demos.svg" height="56" alt="デモを見る"></a>
+  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="インストール: cutline setup"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>日本語</b> · <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja">日本語（サイト）</a></p>
+<p align="center"><a href="README.md">English</a> · <b>日本語</b></p>
 
 <p align="center"><b>使い方の例（頼み方から確認まで、英語）:</b> <a href="docs/use-cases/vertical-short.md">字幕つきの縦型ショート</a> · <a href="docs/use-cases/audiogram.md">ポッドキャストをオーディオグラムに</a> · <a href="docs/use-cases/phone-clip.md">スマホの動画を整える</a> · <a href="docs/use-cases/cut-down.md">長い収録を短く詰める</a> · <a href="docs/use-cases/platforms.md">1 本のマスターを各プラットフォームへ</a> · <a href="docs/use-cases/two-cameras.md">2 台のカメラで撮った講演</a></p>
 
 この README は [README.md](README.md)（英語）の日本語訳です。見出し、コマンド、ツールの数は英語版とテストで照合しています（`tests/test_contract.py`）。食い違いがあれば英語版が正です。開発者向けの「Development」の節は英語版だけにあります。
 
 ```bash
-npx ffmpeg-skill
+cutline
 ```
 
 <table>
@@ -62,7 +50,6 @@ npx ffmpeg-skill
 </table>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja#showcase"><img src="site/media/showcase_talk_ja.jpg" width="720" alt="講演の映像を、左にスライド、右に話し手を並べたレイアウトにした例"></a><br>
   <sub>頼むだけで編集した 12 本のクリップ: 色、スローモーションと縦型への組み直し、スライドを並べた講演とそこから作った字幕つきショート、間の削除、グリーンバックの合成、水平線の補正、スマホで撮った 3 本（手ぶれ補正、暗い夜景を明るくしてノイズ除去、60 fps をスローに）。<a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja#showcase">見る</a>（英語と日本語）· <a href="docs/showcase.md">頼んだ内容と実際のコマンド</a>。9 本は Google Veo による AI 生成、3 本はスマホで撮ったものです。</sub>
 </p>
 
@@ -70,16 +57,15 @@ npx ffmpeg-skill
 
 ### レビューページ
 
-編集のあと、エージェントにレビューページを頼むか（「レビューページを見せて」）、自分で `npx ffmpeg-skill review project.json --result run.json` を実行します（チェックアウトからなら `python3 scripts/_review.py`）。ローカルの HTML ファイルが 1 つできます。素材、各手順とその検査、プラットフォームのセーフエリアを重ねたスマホ枠の中の仕上がり、タイムラインが並びます。クリップや字幕の番号を押し、直したいことを書くと、エージェントへの指示文ができるので、それをコピーしてエージェントに戻します。何もアップロードされません。ページは英語、日本語、韓国語、中国語に対応しています。
+編集のあと、エージェントにレビューページを頼むか（「レビューページを見せて」）、自分で `cutline review project.json --result run.json` を実行します（チェックアウトからなら `python3 scripts/_review.py`）。ローカルの HTML ファイルが 1 つできます。素材、各手順とその検査、プラットフォームのセーフエリアを重ねたスマホ枠の中の仕上がり、タイムラインが並びます。クリップや字幕の番号を押し、直したいことを書くと、エージェントへの指示文ができるので、それをコピーしてエージェントに戻します。何もアップロードされません。ページは英語、日本語、韓国語、中国語に対応しています。
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja#review"><img src="site/media/review_ja.png" width="820" alt="レビューページ: 左に素材と作業の手順、中央に素材のフレームとタイムラインつきの縦型の仕上がり、右に選んだ字幕とエージェントへの指示"></a><br>
   <sub>上の講演を縦型ショートにしたもの（AI 生成の映像）をレビューページで開いたところ。</sub>
 </p>
 
 左半分が入力、右半分がコマンドの出力です。**[すべてのビフォー・アフターのデモと、それぞれの実際のコマンド →](docs/demos.md)**。どれも `python3 demos/build.py` で作っているので、すべてのフレームを自分で作り直せます。映像は [demos/footage/](demos/footage/README.md) のもので、Google Veo による AI 生成のクリップ（人物も場所も実在しません）と、スマホで撮った数本です。音は合成したもので、いくつかのデモ（HDR10、パノラマ）は合成した映像を使っています。
 
-`ffmpeg-skill` は、Claude Code、Cursor、Codex など `SKILL.md` を読むエージェントのための [Agent Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) です。エージェントに決まった手順（調べる → できるだけ劣化なしで編集する → 検査する → 確かめる）を教え、実際の作業を `ffmpeg` / `ffprobe` で行う **41 個のツール** を同梱しています。カット、結合、無音の削除、尺と縦横比の調整、字幕とカラオケ、重ね合わせとモーショングラフィックス、HDR → SDR と LUT、音声のクリーンアップと型つきのダイナミクス処理、ズレ補正つきの同期、マルチカム、ラウドネス、納品チェック、編集全体をプロジェクトとして書き出す処理、フォルダの一括処理です。どのツールも MCP のツールとして呼べます（クライアントに渡す情報を小さくするため、`tools/list` はふだんコアの 12 個だけを示し、`FFMPEG_SKILL_MCP_FULL=1` で 41 個すべてを示します。どちらでも、すべてのツールが `tools/call` で名前を指定して呼べます）。全体は機械が読める契約で記述されています。
+`cutline` は、Claude Code、Cursor、Codex など `SKILL.md` を読むエージェントのための [Agent Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) です。エージェントに決まった手順（調べる → できるだけ劣化なしで編集する → 検査する → 確かめる）を教え、実際の作業を `ffmpeg` / `ffprobe` で行う **41 個のツール** を同梱しています。カット、結合、無音の削除、尺と縦横比の調整、字幕とカラオケ、重ね合わせとモーショングラフィックス、HDR → SDR と LUT、音声のクリーンアップと型つきのダイナミクス処理、ズレ補正つきの同期、マルチカム、ラウドネス、納品チェック、編集全体をプロジェクトとして書き出す処理、フォルダの一括処理です。どのツールも MCP のツールとして呼べます（クライアントに渡す情報を小さくするため、`tools/list` はふだんコアの 12 個だけを示し、`FFMPEG_SKILL_MCP_FULL=1` で 41 個すべてを示します。どちらでも、すべてのツールが `tools/call` で名前を指定して呼べます）。全体は機械が読める契約で記述されています。
 
 `ffmpeg` と `python3` が PATH にあれば動きます。オフラインで、アップロードしたくない映像にも使えます。
 
@@ -98,13 +84,13 @@ npx ffmpeg-skill
 
 ## 単体で、そしてエコシステムの中で
 
-**単体では**、手元で動く FFmpeg のエンジンです。調べる → 編集する → 確かめる、`npx ffmpeg-skill` だけで、ほかには何もいりません。API キーもアカウントも、ほかのリポジトリも不要です。この節の前後に書いてあることはすべて単体のツールの説明で、この節の残りを読まなくても何も変わりません。
+**単体では**、手元で動く FFmpeg のエンジンです。調べる → 編集する → 確かめる、`cutline` だけで、ほかには何もいりません。API キーもアカウントも、ほかのリポジトリも不要です。この節の前後に書いてあることはすべて単体のツールの説明で、この節の残りを読まなくても何も変わりません。
 
 **[kajisho5](https://github.com/kajisho5) の動画制作エコシステムの中では**、このリポジトリは「手」です。ファイルを切り、測り、書き出し、結果を構造化された JSON で返します。どこを切るか、納品物を承認してよいか、どの場面が見どころか、字幕に何と書くかは決めません（利用者の字幕の文は書かれたとおりに焼き込み、収まるように書き換えることはしません）。それはこのエンジンの前にいる「頭脳」の仕事で、エンジンの中にはありません。
 
 | やりたいこと | 使うもの |
 |---|---|
-| ファイルを今すぐ切る、つなぐ、測る、書き出す | **このリポジトリ**（`ffmpeg-skill`）、単体で |
+| ファイルを今すぐ切る、つなぐ、測る、書き出す | **このリポジトリ**（`cutline`）、単体で |
 | カット点を決める、納品物を承認する、編集全体を計画する | [`video-production-agent`](https://github.com/kajisho5/video-production-agent) / [`AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS) |
 | 生の `ffmpeg` を書かずに、ワークスペース全体で型のある編集グラフを組む | [`video-editing-skill`](https://github.com/kajisho5/video-editing-skill) / [`audio-production-skill`](https://github.com/kajisho5/audio-production-skill) |
 | 実際の収録に Remotion のモーショングラフィックス（アニメーション字幕、無音のジャンプカット、音のピークに合わせた動き）を載せる | [`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill): そのコンポジションは、長さ、fps、フレーム、無音、シーンの切れ目、音のピーク、ビートをこのリポジトリの `probe.py`、`silence.py`、`scenes.py` から受け取ります。レンダリング結果を `check.py` と `look.py` で確かめ、グラフィックスのレイヤーを `overlay.py` で合成し（`--sparse` モードでは `--place`）、`render.py --template` で書き出します |
@@ -134,7 +120,7 @@ npx ffmpeg-skill
 
 ## 論文
 
-このスキルの背後にある設計の規律、つまり AI エージェントのための操作ごとの検証は、ポジションペーパーにまとめてあります。論文は ffmpeg-skill 自身を、論文が定義する規律に部分的にしか適合していないと評価しています。
+このスキルの背後にある設計の規律、つまり AI エージェントのための操作ごとの検証は、ポジションペーパーにまとめてあります。論文は cutline 自身を、論文が定義する規律に部分的にしか適合していないと評価しています。
 
 Kajiyama, S. (2026). *What Is Verification-Driven Coding? — A Discipline for Not Trusting Generation.* Zenodo. https://doi.org/10.5281/zenodo.23720216
 
@@ -142,10 +128,10 @@ Kajiyama, S. (2026). *What Is Verification-Driven Coding? — A Discipline for N
 
 ## クイックスタート
 
-下の手順 0 から 2 は、1 つのコマンドでできます。`npx ffmpeg-skill setup` は、このマシンで見つかったすべてのエージェントにスキルを入れ（`~/.claude`、`~/.cursor`、`~/.codex` または `~/.agents`。どれも無ければ Claude Code）、`ffmpeg` が動かなければ FFmpeg を入れ（`brew install ffmpeg-full`、`winget install --id Gyan.FFmpeg -e` または `sudo apt-get install -y ffmpeg`。実行する前に表示します。`--no-ffmpeg` ならパッケージマネージャーは一切動かしません）、最後に `doctor` を実行してその終了コードを返します。この 3 つのパッケージマネージャーのどれも無いシステムでは、スキルを入れ、FFmpeg がまだ無いと伝え、0 以外で終わります。Node 16 以上と Python 3.10 以上が必要で、どちらもインストールはしません。
+下の手順 0 から 2 は、1 つのコマンドでできます。`cutline setup` は、このマシンで見つかったすべてのエージェントにスキルを入れ（`~/.claude`、`~/.cursor`、`~/.codex` または `~/.agents`。どれも無ければ Claude Code）、`ffmpeg` が動かなければ FFmpeg を入れ（`brew install ffmpeg-full`、`winget install --id Gyan.FFmpeg -e` または `sudo apt-get install -y ffmpeg`。実行する前に表示します。`--no-ffmpeg` ならパッケージマネージャーは一切動かしません）、最後に `doctor` を実行してその終了コードを返します。この 3 つのパッケージマネージャーのどれも無いシステムでは、スキルを入れ、FFmpeg がまだ無いと伝え、0 以外で終わります。Node 16 以上と Python 3.10 以上が必要で、どちらもインストールはしません。
 
 ```bash
-npx ffmpeg-skill setup
+cutline setup
 ```
 
 同じ手順を 1 つずつ行うと:
@@ -155,18 +141,18 @@ npx ffmpeg-skill setup
 sudo apt install ffmpeg
 
 # 1. Claude Code にスキルを入れる（Cursor: --cursor、Codex: --codex、3 つすべて: --all）
-npx ffmpeg-skill
+cutline
 
 # 2. マシンを点検する: ffmpeg、ffprobe、ツールが必要とする FFmpeg のすべての部品
-npx ffmpeg-skill doctor
+cutline doctor
 
 # 3. （エージェントフレームワーク向け）機械が読める契約を読む
-npx ffmpeg-skill contract --json | head -40
+cutline contract --json | head -40
 ```
 
 音声からの字幕（`caption.py --transcribe`）には、別に入れる音声認識エンジンが 1 つ必要です。いちばん簡単なのは `pip install faster-whisper` です。初回の実行でモデルをダウンロードし、音声はマシンの外に出ません。エンジンが無くてもほかはすべて動き、`doctor` はエンジンを「無くてもよいが無い」ものとして示し、`--transcribe` は対応する各エンジンのインストール方法を示して断ります。
 
-インストール済みなら、`npx ffmpeg-skill` をもう一度実行すると `~/.claude/skills/ffmpeg-skill` が新しくなります。コピーは自動では更新されません。
+インストール済みなら、`cutline` をもう一度実行すると `~/.claude/skills/cutline` が新しくなります。コピーは自動では更新されません。
 
 `doctor` 全体の `ok` と、ツールごとの `usable` は別の合図です。`ok` は、*どれかの* ツールが必要とするものが 1 つでも無ければ false になります。つまり、フィルターが 1 つ無いだけで（`subtitles` の無い素の Homebrew の `ffmpeg`、libvidstab の無いビルドなど）、ほとんどのツールは動くのに false になります。ツールごとの答えは `ok` だけでなく `doctor --json` の `tools` を見てください。
 
@@ -191,7 +177,7 @@ python3 $S/render.py talk.mp4 --template tiktok --cues cues.txt
 ツールは単独でも、どのシェルからでも使えます。
 
 ```bash
-S=~/.claude/skills/ffmpeg-skill/scripts
+S=~/.claude/skills/cutline/scripts
 python3 $S/probe.py input.mp4 --compact
 python3 $S/fit.py input.mp4 --duration 60 --method trim --aspect 9:16 --dry-run    # 尺の切り詰めと縦型化を計画する
 python3 $S/export.py input.mp4 --preset reels --json                 # 出力を調べた結果つきの構造化された結果
@@ -216,7 +202,7 @@ Windows の Git Bash では、Python を Microsoft Store から入れた場合�
 1. **まず調べる。** ファイル名から判断するツールはありません。何かを切る前に、`probe.py` が長さ、fps（可変フレームレートの検出つき）、解像度、回転、ビット深度、Dolby Vision を含む HDR の形式、色のタグ、すべての音声ストリームを測ります。
 2. **できるだけ劣化なしで。** `cut.py` と `loudness.py` は、触る必要のないものをストリームコピーします（`join.py` はクロスフェードと、合わないクリップをそろえるために再エンコードします。`--copy --transition none` は、すでに合っているクリップをストリームコピーでつなぎます）。再エンコードは必要なときだけです。フレーム単位で正確なカット、フィルター、形式の変更、許容範囲より遠いキーフレーム。
 3. **書き出す前に計画する。** どのツールも `--dry-run`（ffmpeg のコマンドを表示し、何も書かない。`verify` は無視します）、`--plan FILE`（ドライランを、入力の指紋つきの計画として保存し、あとで `render.py FILE` が実行する。入力が変わっていれば断る。`render` と `verify` は受け付けません）、`--json`（出力を調べた結果つきの構造化された結果）、`--fast`（プレビュー品質）、`--progress`（進み具合と残り時間）、`--timeout`（止まった ffmpeg を終了させて報告し、いつまでも待たない。Ctrl-C や SIGTERM も同じく実行中の ffmpeg を止め、途中までの出力を消し、`kind: interrupted` を報告します）、`--overwrite`（既存の出力を置き換える前の明示的な同意）を受け取ります。あるテストは、契約がドライランで ffmpeg を動かさないとしているすべてのツール（`ffmpeg_execution: none` と、測定のフラグを付けない `cut` と `metadata`）を、偽の ffmpeg の後ろで `--dry-run` で動かし、ffmpeg が呼ばれず、ファイルもできなかったことを確かめます。別のテストは、契約が `--dry-run` に対応するとしているすべてのツール（`verify` 以外）を、デコードのたびに記録する ffmpeg の後ろで動かし、ファイルができなかったこと、デコードしたツールがすべて契約で `analysis_only` とされているものだったことを確かめます。
-4. **機械が読める契約。** `contract --json` は 41 個のツールすべて（と、4.19 から `fit --rect` の別名で `alias_of` の印が付いた `crop`）を記述します。パーサーから作った入力スキーマ、出力スキーマ、役割、常に必要な FFmpeg の機能と条件つきで必要な機能、ドライランへの対応、あとで実行する検証のツール、目での確認が必要か、`mutates_input: false`。`provides` は、[`kajisho5/AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS) の `CapabilityContract.provides` のために、それらをリポジトリをまたぐ Capability の id（`ffmpeg-skill.cut`、`ffmpeg-skill.loudness` など）で並べます。`docs/contract.md` を見てください。
+4. **機械が読める契約。** `contract --json` は 41 個のツールすべて（と、4.19 から `fit --rect` の別名で `alias_of` の印が付いた `crop`）を記述します。パーサーから作った入力スキーマ、出力スキーマ、役割、常に必要な FFmpeg の機能と条件つきで必要な機能、ドライランへの対応、あとで実行する検証のツール、目での確認が必要か、`mutates_input: false`。`provides` は、[`kajisho5/AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS) の `CapabilityContract.provides` のために、それらをリポジトリをまたぐ Capability の id（`cutline.cut`、`cutline.loudness` など）で並べます。`docs/contract.md` を見てください。
 5. **契約から作る MCP。** `mcp/server.py` は `tools/list` を契約から作ります。ツールの名前、順番、`inputSchema` がスクリプトとずれることはなく、テストが両者をバイト単位で同じに保ちます。
 6. **機能の検出。** `doctor` は `ffmpeg -encoders / -decoders / -filters / -bsfs` を読み、ツールが必要とする部品（libx264、libass、zscale、loudnorm、xfade など）のどれがこのビルドにあるかを、作業が ffmpeg の中で失敗する前に報告します。
 7. **わからないことは、無いことではない。** 一覧が読めないとき（パーサーの知らない並び、ffmpeg が 0 以外で終わった）、影響を受ける機能は `unknown` になります。`missing` にはせず、黙って `available` にもしません。入っているフィルターを無いと報告せず、検出の失敗を合格にもしません。
@@ -343,12 +329,12 @@ WAV、FLAC、MP3、M4A/AAC、OGG、Opus、Matroska の音声（MKA）は、動�
 ### 機械が読める契約
 
 ```bash
-npx ffmpeg-skill contract --json            # または: python3 scripts/_contract.py --json
-npx ffmpeg-skill contract --json --static   # 環境の検出なしで
-npx ffmpeg-skill contract --json --tool cut # `tools` の下の 1 ツール分だけ（繰り返し可）: 約 950 KB ではなく約 60 KB
+cutline contract --json            # または: python3 scripts/_contract.py --json
+cutline contract --json --static   # 環境の検出なしで
+cutline contract --json --tool cut # `tools` の下の 1 ツール分だけ（繰り返し可）: 約 950 KB ではなく約 60 KB
 ```
 
-契約は動くコードから作られ、その横で保守されるものではありません。41 個のツールそれぞれ（`ffmpeg-skill/<name>`、と別名の `crop`）について、次のことを記述します。
+契約は動くコードから作られ、その横で保守されるものではありません。41 個のツールそれぞれ（`cutline/<name>`、と別名の `crop`）について、次のことを記述します。
 
 | フィールド | 意味 |
 |---|---|
@@ -373,7 +359,7 @@ npx ffmpeg-skill contract --json --tool cut # `tools` の下の 1 ツール分�
 ### MCP
 
 ```json
-{"mcpServers": {"ffmpeg-skill": {"command": "python3", "args": ["/Users/you/.claude/skills/ffmpeg-skill/mcp/server.py"],
+{"mcpServers": {"cutline": {"command": "python3", "args": ["/Users/you/.claude/skills/cutline/mcp/server.py"],
   "env": {"FFMPEG_SKILL_ROOTS": "/Users/you/Videos"}}}}
 ```
 
@@ -408,18 +394,18 @@ Windows では、Python を Microsoft Store から入れた場合にだけ `pyth
 ### 機能の検出
 
 ```bash
-npx ffmpeg-skill doctor          # 人が読む形
-npx ffmpeg-skill doctor --json   # available / missing / missing_optional / unknown / detection / errors / tools / gpu_encoders / ffmpeg_security / ffmpeg_tested
-npx ffmpeg-skill doctor --usage  # counts from the local usage record, when FFMPEG_SKILL_USAGE_LOG turned it on
+cutline doctor          # 人が読む形
+cutline doctor --json   # available / missing / missing_optional / unknown / detection / errors / tools / gpu_encoders / ffmpeg_security / ffmpeg_tested
+cutline doctor --usage  # counts from the local usage record, when FFMPEG_SKILL_USAGE_LOG turned it on
 ```
 
 `doctor` は `ffmpeg -encoders`、`-decoders`、`-filters`、`-bsfs` を読み、契約が宣言するすべての機能を、このマシンのビルドに対して解決します。機能ごとに 3 つの状態があります: `available`、`missing`、`unknown`。必要なものがすべてあれば 0、必要なものが無ければ 1、無いと証明されたものは無いが必要な機能がわからなければ 2 で終わります。検出を有効にしたとき（既定）、`contract --json` も `capabilities` の下に同じ一覧を持ちます。`doctor` はフォントも報告します。drawtext の既定のフォントファミリーと、`fonts.scripts`、つまり文字体系ごと（ja、zh、ko、ar、he、hi、bn、ta、th、lo、ru、el、latin）の `available`/`missing`/`unknown` と使うファイルです。「このマシンで韓国語の字幕を描けるか」に、作業のあとではなく前に答えます。`doctor --json` の `tools` はそれをツールごとの 1 つの答えにまとめます。`{"caption": {"usable": "no", "missing": ["filter:subtitles"], "fix": "..."}, ...}`。これで「`doctor` 全体が `ok` か」と「このマシンで `caption.py` を動かせるか」に別々に答えられます。素の Homebrew の `ffmpeg` は `subtitles`/`drawtext`/`zscale` のいらないツールには `ok` でも、`caption` 自身の `usable` は `"no"` です。
 
 `doctor --json` の `gpu_encoders` は、この ffmpeg の *ビルド* に GPU を使うどのエンコーダー（`nvenc`、`videotoolbox`、`qsv`、`vaapi`、`amf`）が組み込まれているかを報告します。`-encoders` だけから読むので、機能が入っていることは示しても、このマシンの GPU やドライバーが実際に作業を受けるかは示しません（それには実際のエンコードが必要で、`doctor` の確認はそれをしません）。`ok` やツールの `usable` には影響しません。ツールが使う GPU の経路は、Apple Silicon の Apple VideoToolbox と、macOS 以外の NVIDIA NVENC（`h264_nvenc`/`hevc_nvenc`。SDR だけで、`ffmpeg -encoders` に載っているとき）で、頼んだときだけです。再エンコードするすべてのツールの `--hw`（VideoToolbox では h264/hevc/prores、NVENC では SDR の h264/hevc。AV1 は SVT-AV1 のまま）、`FFMPEG_SKILL_HW=1` で `export.py` の納品プリセット以外のすべてでこのマシンの既定にできます（プリセットは `--hw` を明示するか、プロジェクト全体なら `render.py --hw`）。VideoToolbox は Apple Silicon でだけ動き、どちらも既定にはなりません。ただし VideoToolbox には例外があり、 `libx264`/`libx265` の無いビルド（`h264_videotoolbox`/`hevc_videotoolbox` しかない LGPL の ffmpeg）は例外で、それが唯一のエンコーダーなので、再エンコードするすべてのツールと `export.py` のプリセットが `--hw` なしで使い、結果は `hw.source: "auto"` と言い、`doctor` は無い x264/x265 をツールを使えないとする代わりに `covered_by` の下に並べます（`--no-hw` なら CPU を頼めます）。CPU のエンコーダーに切り替えるのは、GPU のエンコーダーがビルドに無いときと、VideoToolbox や NVENC 自身が作業を断ったときで（結果の `hw.fallback`/`hw.notes` に報告。`h264_nvenc` を載せていても、ドライバーや GPU がすべての作業を断るマシンがあります）、ほかの ffmpeg の失敗は起きたとおりに報告し、やり直しません。どの結果も実際に動いた `encoder` を名指しし（自分では何もエンコードしない `batch.py` は `results` の各行で）、GPU のエンコードは画質が CRF と同等ではないという `notes` の行を足します。M4 Max で測ると x264/x265 の `medium` より 2–7 倍速く、同じ SSIM（`tests/bench_vt.py`）でのバイト数は SDR で 1.1–2.9 倍、HDR で 1.9–3.5 倍でした。これが既定ではなくフラグである理由です（`docs/design-decisions.md`）。NVENC は貢献者が 1 本のクリップで測りました（#694）。x264 の 2.7 倍速く、SSIM が少し高い代わりにバイト数は 1.28 倍でした。`doctor --json` の `hw` は、このマシンで動かせるか（`platform_ok`。macOS 以外では、ビルドに `h264_nvenc` か `hevc_nvenc` があるか）と、ここで既定か（`default_on`）を示します。
 
-`doctor` はまた、FFmpeg のバージョンを、深刻度の高い FFmpeg の CVE の小さな日付つきの表と比べます（`doctor --json` の `ffmpeg_security`。出典は [ffmpeg.org/security.html](https://ffmpeg.org/security.html)、2026-10-22 に確認）。ffmpeg-skill は FFmpeg を同梱しないので、手元のビルドのデコーダーの不具合は、更新するまでそのままです。バージョンが、そのブランチで修正を含む最初の上流のリリースより古いとき（現在は CVE-2026-8461、MagicYUV デコーダーのヒープへの書き込み。8.0.3、8.1.2、9.0 で修正）、`doctor` は更新のコマンドつきで stderr に `warning:` の行を 1 つ出し、`ffmpeg_security.warnings` に並べます。助言であって失敗ではありません。`ok`、各ツールの `usable`、終了コードは変わりません。ディストリビューションのパッケージ（Ubuntu の `8.0.1-3ubuntu2`、Debian の `+deb13u1`）は古いバージョン番号のまま修正を取り込んでいることがあるので、その行はビルドが修正より古いと言うだけで、影響を受けるとは言いません。読めないバージョン（`N-12345-g…` のような git のスナップショット）には警告を出さず、何も取得しません。表はスキルに同梱されています。
+`doctor` はまた、FFmpeg のバージョンを、深刻度の高い FFmpeg の CVE の小さな日付つきの表と比べます（`doctor --json` の `ffmpeg_security`。出典は [ffmpeg.org/security.html](https://ffmpeg.org/security.html)、2026-10-22 に確認）。cutline は FFmpeg を同梱しないので、手元のビルドのデコーダーの不具合は、更新するまでそのままです。バージョンが、そのブランチで修正を含む最初の上流のリリースより古いとき（現在は CVE-2026-8461、MagicYUV デコーダーのヒープへの書き込み。8.0.3、8.1.2、9.0 で修正）、`doctor` は更新のコマンドつきで stderr に `warning:` の行を 1 つ出し、`ffmpeg_security.warnings` に並べます。助言であって失敗ではありません。`ok`、各ツールの `usable`、終了コードは変わりません。ディストリビューションのパッケージ（Ubuntu の `8.0.1-3ubuntu2`、Debian の `+deb13u1`）は古いバージョン番号のまま修正を取り込んでいることがあるので、その行はビルドが修正より古いと言うだけで、影響を受けるとは言いません。読めないバージョン（`N-12345-g…` のような git のスナップショット）には警告を出さず、何も取得しません。表はスキルに同梱されています。
 
-**ローカルの使用記録。既定では無効です（#689）。** `FFMPEG_SKILL_USAGE_LOG=1`（または絶対パスのファイル）にすると、ツールを動かすたびに `~/.local/state/ffmpeg-skill/usage.jsonl`（`$XDG_STATE_HOME`。Windows では `%LOCALAPPDATA%`）へ JSON の行を 1 つ足します。中身はちょうど `{tool, version, status, kind, reason, flags, seconds, ffmpeg_major}` です。ツール、スキルのバージョン、`completed` か `failed`、失敗の `error.kind` と `error.reason` のコード、渡したオプションの名前（値は残しません）、かかった時間、FFmpeg のメジャーバージョンです。パス、ファイル名、引数の値、文章は記録せず、マシンの外には何も出ません。`npx ffmpeg-skill doctor --usage` は件数を JSON で出すので、望めばそれを issue に貼れます。消すにはファイルを削除します。書き込めない記録は stderr の警告になるだけで、実行は失敗しません。詳しくは [PRIVACY.md](PRIVACY.md#the-usage-record-off-unless-you-turn-it-on)。
+**ローカルの使用記録。既定では無効です（#689）。** `FFMPEG_SKILL_USAGE_LOG=1`（または絶対パスのファイル）にすると、ツールを動かすたびに `~/.local/state/cutline/usage.jsonl`（`$XDG_STATE_HOME`。Windows では `%LOCALAPPDATA%`）へ JSON の行を 1 つ足します。中身はちょうど `{tool, version, status, kind, reason, flags, seconds, ffmpeg_major}` です。ツール、スキルのバージョン、`completed` か `failed`、失敗の `error.kind` と `error.reason` のコード、渡したオプションの名前（値は残しません）、かかった時間、FFmpeg のメジャーバージョンです。パス、ファイル名、引数の値、文章は記録せず、マシンの外には何も出ません。`cutline doctor --usage` は件数を JSON で出すので、望めばそれを issue に貼れます。消すにはファイルを削除します。書き込めない記録は stderr の警告になるだけで、実行は失敗しません。詳しくは [PRIVACY.md](PRIVACY.md#the-usage-record-off-unless-you-turn-it-on)。
 
 <a id="gotchas-and-best-practices"></a>
 
@@ -574,11 +560,11 @@ Whisper の起動時の確認とエラーは、`doctor --json` を実行して `
 - トーンマッピングは判断で、結果もそう言います（`unverified` の `grade_look`）。`look.py` でフレームを比べ、肌や空がおかしければ別の `--tonemap` を試してください。
 - どこでも再生できればよいだけの HDR の素材は、変換しなくてよいかもしれません。`--strip-dovi` は iPhone のクリップから Dolby Vision のレイヤーを取り除き、HLG の映像をストリームコピーで残します。
 
-<a id="how-does-ffmpeg-skill-compare-with-remotion"></a>
+<a id="how-does-cutline-compare-with-remotion"></a>
 
-### ffmpeg-skill と Remotion はどう違いますか？
+### cutline と Remotion はどう違いますか？
 
-ffmpeg-skill は、手元にある映像を、このマシンで、フラグが機械の読める契約（`contract --json`）になっている FFmpeg のツールで編集します。Remotion は React のコンポーネントから映像を描きます。2 つは補い合います。このリポジトリは Remotion を呼ばず、Remotion が書いたファイルはふつうの入力です（`probe.py`、`cut.py`、`fit.py`、`export.py`、`check.py`）。[`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill) が 2 つをつなぎます。このリポジトリで映像を測り、その測定から Remotion でグラフィックスを描き、またこのリポジトリで結果を確かめて届けます。両方を入れてください（`npx ffmpeg-skill`、続けて `npx remotion-ffmpeg-skill`）。ほかのスキルと同じく、依存は一方向です。あちらがこのツールを呼び、こちらからあちらを呼ぶことはありません。HyperFrames は HTML から映像を描くもので、同じ種類の隣人です。それが書くファイルもふつうの入力です。
+cutline は、手元にある映像を、このマシンで、フラグが機械の読める契約（`contract --json`）になっている FFmpeg のツールで編集します。Remotion は React のコンポーネントから映像を描きます。2 つは補い合います。このリポジトリは Remotion を呼ばず、Remotion が書いたファイルはふつうの入力です（`probe.py`、`cut.py`、`fit.py`、`export.py`、`check.py`）。[`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill) が 2 つをつなぎます。このリポジトリで映像を測り、その測定から Remotion でグラフィックスを描き、またこのリポジトリで結果を確かめて届けます。両方を入れてください（`cutline`、続けて `npx remotion-ffmpeg-skill`）。ほかのスキルと同じく、依存は一方向です。あちらがこのツールを呼び、こちらからあちらを呼ぶことはありません。HyperFrames は HTML から映像を描くもので、同じ種類の隣人です。それが書くファイルもふつうの入力です。
 
 <a id="does-it-validate-the-filter-graph-before-running"></a>
 
@@ -631,7 +617,7 @@ FFmpeg 8 は `ffmpeg -filters` のフラグの列を短くしました。古い�
 `tests/test_all.py`。これはツールのグループごとに 1 つのモジュール、`test_analysis.py`、
 `test_editing.py`、`test_audio.py`、`test_picture.py`、`test_delivery.py`、
 `test_orchestration.py`、`test_accel.py`、`test_asr.py`、`test_cut_copy.py` を、`tests/_fixtures.py` の共通の映像の上でまとめます）は、プルリクエストごとに Linux、macOS、Windows で動きます。ただし [Development（英語）](README.md#development) に挙げた、POSIX のシムを使う一部のテストを除きます。実機のメディアのコーパス
-（`tests/corpus.py`）は Linux と macOS で動かしました。コーパス全体を Windows ではまだ動かしておらず、メンテナー以外の人によるインストールもそこではまだ再現されていません。[issue #143](https://github.com/kajisho5/ffmpeg-skill/issues/143) が両方を追っています。下の数字は、すべての OS のすべての種類のファイルについての主張ではなく、Linux（と、書いてあるところでは macOS）で測ったものとして読んでください。
+（`tests/corpus.py`）は Linux と macOS で動かしました。コーパス全体を Windows ではまだ動かしておらず、メンテナー以外の人によるインストールもそこではまだ再現されていません。[issue #143](https://github.com/dom1w0w/ffmpeg-skill/issues/143) が両方を追っています。下の数字は、すべての OS のすべての種類のファイルについての主張ではなく、Linux（と、書いてあるところでは macOS）で測ったものとして読んでください。
 
 | 結果 | 測定 |
 |---|---|
@@ -713,63 +699,63 @@ python3 tests/caption_delivery.py ~/Movies/IMG_0001.MOV --report-dir ~/caption-r
 
 | 方法 | 対象 | コマンドかリンク |
 |---|---|---|
-| npm | Claude Code、Cursor、Codex のスキルのフォルダ | `npx ffmpeg-skill`（[npmjs.com/package/ffmpeg-skill](https://www.npmjs.com/package/ffmpeg-skill)） |
-| Claude Code のプラグイン | Claude Code 2.1.275 以降（2.1.69 から 2.1.274 は下の 2 つのコマンド） | `/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill` |
-| Codex のプラグイン | Codex CLI | `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`、続けて `codex plugin add ffmpeg-skill@ffmpeg-skill` |
-| Gemini CLI の拡張機能 | Gemini CLI | `gemini extensions install https://github.com/kajisho5/ffmpeg-skill` |
-| MCP サーバー | シェルの無いクライアント | `npx -y ffmpeg-skill mcp`（[MCP](#mcp) を参照） |
-| MCP Registry | レジストリから入れるクライアント | `io.github.kajisho5/ffmpeg-skill`（[項目](https://registry.modelcontextprotocol.io/v0/servers/io.github.kajisho5%2Fffmpeg-skill/versions/latest)）。リリースのワークフローが npm のあとに新しいバージョンを公開し、レジストリの手順が失敗すると項目は前のバージョンのままになります |
-| GitHub のリリース | 固定したコピー | [リリース](https://github.com/kajisho5/ffmpeg-skill/releases) |
+| npm | not applicable | Cutline is not published to npm. Use a clone (`npm link`, or `node bin/install.js`). The upstream project publishes its own package; that is not Cutline |
+| Claude Code のプラグイン | Claude Code 2.1.275 以降（2.1.69 から 2.1.274 は下の 2 つのコマンド） | `/plugin install cutline --marketplace dom1w0w/ffmpeg-skill` |
+| Codex のプラグイン | Codex CLI | `codex plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin`、続けて `codex plugin add cutline@cutline` |
+| Gemini CLI の拡張機能 | Gemini CLI | `gemini extensions install https://github.com/dom1w0w/ffmpeg-skill` |
+| MCP サーバー | シェルの無いクライアント | `npx -y cutline mcp`（[MCP](#mcp) を参照） |
+| MCP Registry | not applicable | Cutline is not published to the MCP Registry. Add the server by path (see the MCP section) |
+| GitHub のリリース | 固定したコピー | [リリース](https://github.com/dom1w0w/ffmpeg-skill/releases) |
 
 まだどのディレクトリにも載っていません。Claude のプラグインのディレクトリは、スクリプトやプログラムを含むプラグインを Anthropic が Verified とした組織からしか受け付けず、それを申し込む方法がまだ無いので、申請は保留しています（ツールは Python のファイルなので、テキストだけの版では動くものが何も入りません）。Cursor Marketplace、Gemini CLI の拡張機能のギャラリー、Glama には申請済みで、審査かクロールを待っています。載ったらこの表に行が増えます。それまでは上の方法がすべてです。
 
 ```bash
-npx ffmpeg-skill              # Claude Code   → ~/.claude/skills/ffmpeg-skill
-npx ffmpeg-skill --cursor     # Cursor        → ~/.cursor/skills/ffmpeg-skill
-npx ffmpeg-skill --codex      # Codex         → ~/.agents/skills/ffmpeg-skill（Cursor もこの場所を読みます）
-npx ffmpeg-skill --all        # 3 つすべて
-npx ffmpeg-skill setup        # このマシンで見つかったすべてのエージェントに。FFmpeg が無ければそれも入れ、最後に doctor
-npx ffmpeg-skill --project    # このプロジェクトに → ./.claude/skills/ffmpeg-skill
-npx ffmpeg-skill --dir ./my-skills
-npx ffmpeg-skill --uninstall  # 選んだ先から取り除く（--codex は古い ~/.codex/skills の場所も片付けます）
+cutline              # Claude Code   → ~/.claude/skills/cutline
+cutline --cursor     # Cursor        → ~/.cursor/skills/cutline
+cutline --codex      # Codex         → ~/.agents/skills/cutline（Cursor もこの場所を読みます）
+cutline --all        # 3 つすべて
+cutline setup        # このマシンで見つかったすべてのエージェントに。FFmpeg が無ければそれも入れ、最後に doctor
+cutline --project    # このプロジェクトに → ./.claude/skills/cutline
+cutline --dir ./my-skills
+cutline --uninstall  # 選んだ先から取り除く（--codex は古い ~/.codex/skills の場所も片付けます）
 ```
 
 Claude Code のプラグインとして（Node は不要、`claude plugin update` で更新）。このリポジトリが自分自身のプラグインのマーケットプレイスです。
 
 ```bash
-/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill      # Claude Code 2.1.275 以降で
-claude plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin   # 2.1.69 から 2.1.274: マーケットプレイスを足し、
-claude plugin install ffmpeg-skill@ffmpeg-skill                               # そこから入れる
+/plugin install cutline --marketplace dom1w0w/ffmpeg-skill      # Claude Code 2.1.275 以降で
+claude plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin   # 2.1.69 から 2.1.274: マーケットプレイスを足し、
+claude plugin install cutline@cutline                               # そこから入れる
 ```
 
 同じリポジトリは、ほかに 2 つのホストでプラグインとして入ります（Codex CLI 0.167 と Gemini CLI 0.68 で確認）。
 
 ```bash
-codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin   # Codex: マーケットプレイスを足し、
-codex plugin add ffmpeg-skill@ffmpeg-skill                                   # 続けてプラグインを
-gemini extensions install https://github.com/kajisho5/ffmpeg-skill   # Gemini CLI（リポジトリ全体を複製します。下を参照）
+codex plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin   # Codex: マーケットプレイスを足し、
+codex plugin add cutline@cutline                                   # 続けてプラグインを
+gemini extensions install https://github.com/dom1w0w/ffmpeg-skill   # Gemini CLI（リポジトリ全体を複製します。下を参照）
 ```
 
 エージェントを問わないマーケットプレイスの [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) は、Claude のマーケットプレイスと同じ、リリースが作る `plugin` ブランチのディレクトリを指します。Codex は `.claude-plugin` の sparse checkout なしでそれを足せます（Codex CLI 0.171.0 で確認）。
 
 ```bash
-codex plugin marketplace add kajisho5/ffmpeg-skill
-codex plugin add ffmpeg-skill@ffmpeg-skill
+codex plugin marketplace add dom1w0w/ffmpeg-skill
+codex plugin add cutline@cutline
 ```
 
-これらのホストがプラグインのスキルを見つけるのは `skills/ffmpeg-skill/SKILL.md` だけで、これはルートの `SKILL.md` から作ったコピーです（`.github/scripts/build_plugin_skill.py`。古くなるとテストが失敗します）。Cursor のプラグインのマニフェスト（`.cursor-plugin/plugin.json`）は Cursor Marketplace のためにリポジトリにあります。Cursor の説明に従っていますが、まだ審査を通っていません。Codex のマニフェストは [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) です。Claude と Cursor のマニフェストは変わっていません。
+これらのホストがプラグインのスキルを見つけるのは `skills/cutline/SKILL.md` だけで、これはルートの `SKILL.md` から作ったコピーです（`.github/scripts/build_plugin_skill.py`。古くなるとテストが失敗します）。Cursor のプラグインのマニフェスト（`.cursor-plugin/plugin.json`）は Cursor Marketplace のためにリポジトリにあります。Cursor の説明に従っていますが、まだ審査を通っていません。Codex のマニフェストは [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) です。Claude と Cursor のマニフェストは変わっていません。
 
-プラグインはスキルを `ffmpeg-skill:ffmpeg-skill` という名前空間に置きます。マニフェストは、バージョンがリリースごとに自動で追従する [.claude-plugin/plugin.json](.claude-plugin/plugin.json) と、[.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)（と対応する [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)）です。後者は `plugin` ブランチの `ffmpeg-skill/` ディレクトリを名指しします。動いているスキルが読む 2.7 MB で、リリースごとに作り直され、28 MB のリポジトリではありません。`--sparse .claude-plugin` は Claude のマーケットプレイスのチェックアウトも小さく保ちます（3.4.0 で測ると、Claude Code 2.1.322 で 50 MB ではなく 1.1 MB、Codex 0.167 で 66 MB ではなく 2.2 MB）。付けなくてもインストールは同じで、そのチェックアウトが大きくなるだけです。`git-subdir` の出どころには Claude Code 2.1.69 以降が必要です（Ubuntu 22.04 のように git が 2.39 より古いところでは 2.1.288 以降。Claude Code の変更履歴によるもので、ここでは動かしていません）。それより古ければ Claude Code を更新するか `npx ffmpeg-skill` を使ってください。2.17.1 より前の README にあった 1 行の `claude plugin install kajisho5/ffmpeg-skill` は、マーケットプレイスのファイルが無かったので動きませんでした。
+プラグインはスキルを `cutline:cutline` という名前空間に置きます。マニフェストは、バージョンがリリースごとに自動で追従する [.claude-plugin/plugin.json](.claude-plugin/plugin.json) と、[.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)（と対応する [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)）です。後者は `plugin` ブランチの `cutline/` ディレクトリを名指しします。動いているスキルが読む 2.7 MB で、リリースごとに作り直され、28 MB のリポジトリではありません。`--sparse .claude-plugin` は Claude のマーケットプレイスのチェックアウトも小さく保ちます（3.4.0 で測ると、Claude Code 2.1.322 で 50 MB ではなく 1.1 MB、Codex 0.167 で 66 MB ではなく 2.2 MB）。付けなくてもインストールは同じで、そのチェックアウトが大きくなるだけです。`git-subdir` の出どころには Claude Code 2.1.69 以降が必要です（Ubuntu 22.04 のように git が 2.39 より古いところでは 2.1.288 以降。Claude Code の変更履歴によるもので、ここでは動かしていません）。それより古ければ Claude Code を更新するか `cutline` を使ってください。2.17.1 より前の README にあった 1 行の `claude plugin install dom1w0w/ffmpeg-skill` は、マーケットプレイスのファイルが無かったので動きませんでした。
 
 Gemini CLI はその大きさの例外です。リポジトリの URL での `gemini extensions install` は既定のブランチを複製するので、そのインストールは plugin ブランチではなくリポジトリ全体（約 28 MB: テスト、評価、デモのギャラリー）です。動きますし、ここに挙げた方法でスキルに必要なもの以上をコピーするのはこれだけです。
 
-Node なしで: このリポジトリを複製し、`SKILL.md`、`package.json`、`LICENSE`、`scripts/`、`templates/`、`mcp/`、`references/` と、1 ファイルだけ `docs/contract.md` を、エージェントのスキルのディレクトリにコピーします。これが `npx ffmpeg-skill` の入れるもので、それに、パッケージが入れないメンテナーの記録の `references/process-pitfalls.md` が加わります。`docs/` の残りはコピーしないでください。複製では約 14 MB のデモのギャラリーの GIF で、どのツールも読みません。`templates/` が無いと `--template` はどれも書き出せず、`package.json` が無いと契約はバージョンを unknown と報告します。
+Node なしで: このリポジトリを複製し、`SKILL.md`、`package.json`、`LICENSE`、`scripts/`、`templates/`、`mcp/`、`references/` と、1 ファイルだけ `docs/contract.md` を、エージェントのスキルのディレクトリにコピーします。これが `cutline` の入れるもので、それに、パッケージが入れないメンテナーの記録の `references/process-pitfalls.md` が加わります。`docs/` の残りはコピーしないでください。複製では約 14 MB のデモのギャラリーの GIF で、どのツールも読みません。`templates/` が無いと `--template` はどれも書き出せず、`package.json` が無いと契約はバージョンを unknown と報告します。
 
 入れたあとに:
 
 ```bash
-npx ffmpeg-skill doctor           # 必要な FFmpeg の部品はすべてあるか
-npx ffmpeg-skill contract --json  # エージェントフレームワークに見えるもの
+cutline doctor           # 必要な FFmpeg の部品はすべてあるか
+cutline contract --json  # エージェントフレームワークに見えるもの
 ```
 
 FFmpeg 本体:
@@ -792,14 +778,14 @@ FFmpeg 本体:
 リリースはよくあります（週に何度も出ることが多い）。入れた方法に合った更新の方法を使ってください。
 
 ```bash
-grep '"version"' ~/.claude/skills/ffmpeg-skill/package.json   # 入っているバージョン（Cursor: ~/.cursor/skills、Codex: ~/.agents/skills）
-npm view ffmpeg-skill version                                  # 最新のリリース
-npx ffmpeg-skill@latest setup                                   # 見つかったエージェントごとに入れるか新しくする。FFmpeg が無ければシステムのパッケージマネージャーを動かすことがある
-npx ffmpeg-skill@latest setup --preview                         # インストール先と FFmpeg の処理を表示。インストールも doctor も実行しない
-npx ffmpeg-skill@latest setup --no-ffmpeg                       # 同じことをパッケージマネージャーなしで。doctor は動く（FFmpeg が無ければ 0 以外）
-npx ffmpeg-skill@latest --cursor                                # setup なしでエージェント 1 つ（--claude、--codex も）。doctor は飛ばす
-npx ffmpeg-skill@latest --project                               # 同じプロジェクトのディレクトリから実行する
-npx ffmpeg-skill@latest --dir ./my-skills                        # 前と同じ親ディレクトリを使う
+grep '"version"' ~/.claude/skills/cutline/package.json   # 入っているバージョン（Cursor: ~/.cursor/skills、Codex: ~/.agents/skills）
+npm view cutline version                                  # 最新のリリース
+cutline@latest setup                                   # 見つかったエージェントごとに入れるか新しくする。FFmpeg が無ければシステムのパッケージマネージャーを動かすことがある
+cutline@latest setup --preview                         # インストール先と FFmpeg の処理を表示。インストールも doctor も実行しない
+cutline@latest setup --no-ffmpeg                       # 同じことをパッケージマネージャーなしで。doctor は動く（FFmpeg が無ければ 0 以外）
+cutline@latest --cursor                                # setup なしでエージェント 1 つ（--claude、--codex も）。doctor は飛ばす
+cutline@latest --project                               # 同じプロジェクトのディレクトリから実行する
+cutline@latest --dir ./my-skills                        # 前と同じ親ディレクトリを使う
 ```
 
 管理対象のマシンでは、先に `setup --preview` でスキルのインストール先と
@@ -808,36 +794,36 @@ npx ffmpeg-skill@latest --dir ./my-skills                        # 前と同じ�
 パッケージマネージャーを使わない場合の確認には `--no-ffmpeg` も指定します。
 `npx` 自体はプレビューが始まる前に npm パッケージを取得する場合があります。
 入手済みのパッケージをオフラインで確認するには
-`node /path/to/ffmpeg-skill/bin/install.js setup --preview` を実行します。
+`node /path/to/cutline/bin/install.js setup --preview` を実行します。
 確認と承認が済んだら、`--preview` を外してインストールします。
 
 プラグインと拡張機能で入れた場合:
 
 | ホスト | 更新 | 取り除く |
 |---|---|---|
-| Claude Code | `claude plugin marketplace update ffmpeg-skill` のあと `claude plugin update ffmpeg-skill@ffmpeg-skill` を実行します。反映には Claude Code を再起動します。 | `claude plugin uninstall ffmpeg-skill@ffmpeg-skill` を実行します。 |
-| Codex CLI | 0.167.0 では `codex plugin marketplace upgrade ffmpeg-skill` を実行します。設定したマーケットプレイスが更新されたルートを返すと、Codex は設定済みのプラグインのインストールのキャッシュを新しくしようとします。 | `codex plugin remove ffmpeg-skill@ffmpeg-skill` を実行します。 |
-| Gemini CLI | 出どころから変更を取り込むには `gemini extensions update ffmpeg-skill` を実行します。 | `gemini extensions uninstall ffmpeg-skill` を実行します。どちらの変更のあとも Gemini CLI のセッションを再起動します。 |
+| Claude Code | `claude plugin marketplace update cutline` のあと `claude plugin update cutline@cutline` を実行します。反映には Claude Code を再起動します。 | `claude plugin uninstall cutline@cutline` を実行します。 |
+| Codex CLI | 0.167.0 では `codex plugin marketplace upgrade cutline` を実行します。設定したマーケットプレイスが更新されたルートを返すと、Codex は設定済みのプラグインのインストールのキャッシュを新しくしようとします。 | `codex plugin remove cutline@cutline` を実行します。 |
+| Gemini CLI | 出どころから変更を取り込むには `gemini extensions update cutline` を実行します。 | `gemini extensions uninstall cutline` を実行します。どちらの変更のあとも Gemini CLI のセッションを再起動します。 |
 
 Claude Code のプロジェクトかローカルのインストールでは、`claude plugin update` と `claude plugin uninstall` の両方に、合う `--scope project` か `--scope local` を足します。Claude Code 2.1.281 より前では、このフラグを省くと `plugin update` はユーザーのスコープになります。
 
 Codex CLI 0.167.0 で、マーケットプレイスは最新なのにキャッシュしたプラグインが古いままなら、
-リリースが `plugin` ブランチに届いたあとで `codex plugin add ffmpeg-skill@ffmpeg-skill` をもう一度実行します。
+リリースが `plugin` ブランチに届いたあとで `codex plugin add cutline@cutline` をもう一度実行します。
 これは別に取り除かなくてもキャッシュを新しくし、Codex のユーザーの設定でプラグインを有効にします。
 
 手でコピーしたもの（上の「Node なしで」）は、新しい複製かリリースから同じファイルをもう一度コピーし、古いものを置き換えて更新します。
 
-`npx ffmpeg-skill@4.1.3` はそのバージョンそのものを入れます。動かしたくない環境に。2 つのバージョンの間で何が変わったかは [CHANGELOG.md](CHANGELOG.md) にあり、リリースごとに短い節が 1 つあります。4.x の中では、更新しても 12 個の安定版のツールの呼び出しは壊れません（[安定性](#stability) を参照）。
+`cutline@4.1.3` はそのバージョンそのものを入れます。動かしたくない環境に。2 つのバージョンの間で何が変わったかは [CHANGELOG.md](CHANGELOG.md) にあり、リリースごとに短い節が 1 つあります。4.x の中では、更新しても 12 個の安定版のツールの呼び出しは壊れません（[安定性](#stability) を参照）。
 
 <a id="troubleshooting-an-installed-copy"></a>
 
 ### インストールしたコピーを調べる
 
-確認は、別のシェルだけでなく、スキルを動かす環境で行います。最初のコマンドは、インストールしたコピーの `scripts/` があるディレクトリから実行します。`npx ffmpeg-skill`、Claude Code のプラグイン、手でコピーしたものではスキルそのもののディレクトリ、Codex のプラグインではプラグインのいちばん上のディレクトリ（`skills/` を含むもの）です:
+確認は、別のシェルだけでなく、スキルを動かす環境で行います。最初のコマンドは、インストールしたコピーの `scripts/` があるディレクトリから実行します。`cutline`、Claude Code のプラグイン、手でコピーしたものではスキルそのもののディレクトリ、Codex のプラグインではプラグインのいちばん上のディレクトリ（`skills/` を含むもの）です:
 
 ```bash
 python3 scripts/_contract.py doctor --json  # from the directory that holds scripts/
-npx ffmpeg-skill doctor --json              # checks the invoked npm package, not a plugin copy
+cutline doctor --json              # checks the invoked npm package, not a plugin copy
 ```
 
 - **ターミナルでは動くのにエージェントでは動かない。** `ffmpeg_path` と `ffprobe_path` を、エージェントから見えるバイナリと比べます（3.13.0 より古いコピーはこれを報告しません。先に更新します。[更新](#updating) を参照）。2 つのバイナリは同じビルドのものを使い、ホストが受け継ぐ PATH を変えたらホストを再起動します。Python を直接呼ぶコマンドが失敗するなら `python3 --version`（3.10 以上）を確かめます。Windows で `python3` が無ければ `python` か `py -3` を使います。
@@ -896,7 +882,7 @@ npx ffmpeg-skill doctor --json              # checks the invoked npm package, no
 
 [MIT](LICENSE)
 
-ffmpeg-skill は、お使いの FFmpeg のビルドを別の実行ファイルとして動かします。FFmpeg には FFmpeg のライセンスがあります。
+cutline は、お使いの FFmpeg のビルドを別の実行ファイルとして動かします。FFmpeg には FFmpeg のライセンスがあります。
 LGPL のビルドは、使えれば SVT-AV1 や VideoToolbox のようなエンコーダーを含められます。
 libx264、libx265、libvidstab のような GPL の部品を含むビルドは GPL の条件に従います。
 これは既定の x264/x265 のエンコードの経路と、`stabilize.py` が使う vid.stab のフィルターに関わります。

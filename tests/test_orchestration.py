@@ -176,7 +176,7 @@ class OrchestrationTests(MediaFixtures):
         precious = work / "precious.txt"
         precious.write_text("keep me", encoding="utf-8")
         try:  # a Windows runner without symlink rights cannot make one: that half is skipped there
-            (linked / "stills" / ".ffmpeg-skill-review-stills").symlink_to(precious)
+            (linked / "stills" / ".cutline-review-stills").symlink_to(precious)
         except OSError:
             pass
         else:
@@ -1818,7 +1818,7 @@ class OrchestrationTests(MediaFixtures):
         proc = subprocess.run([sys.executable, str(server)], input="\n".join(json.dumps(r) for r in reqs) + "\n", stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         resp = {r["id"]: r for r in (json.loads(l) for l in proc.stdout.splitlines() if l.strip())}
-        self.assertEqual(resp[1]["result"]["serverInfo"]["name"], "ffmpeg-skill")
+        self.assertEqual(resp[1]["result"]["serverInfo"]["name"], "cutline")
         names = {t["name"] for t in resp[2]["result"]["tools"]}
         self.assertTrue({"probe", "cut", "render", "check", "scenes", "batch"} <= names or {"probe", "cut", "render", "check", "scenes"} <= names)
         self.assertEqual(resp[3]["result"]["structuredContent"]["duration"], 12.0)

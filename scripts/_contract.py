@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Machine-readable execution contract for ffmpeg-skill (internal module, not a tool).
+"""Machine-readable execution contract for cutline (internal module, not a tool).
 
     python3 scripts/_contract.py --json              # the contract, with detected capabilities
     python3 scripts/_contract.py --json --static     # same, without environment detection
     python3 scripts/_contract.py --json --tool cut   # only cut under `tools` (repeatable)
     python3 scripts/_contract.py doctor [--json]     # which required capabilities this machine has
-    ffmpeg-skill contract --json                     # the same through the npm entry point
+    cutline contract --json                     # the same through the npm entry point
 
 The contract describes every public tool in scripts/ (one ToolSpec per script that does
 not start with "_"): what it needs, what it takes, what it writes, how to verify the
@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SKILL_ID = "ffmpeg-skill"
+SKILL_ID = "cutline"
 CONTRACT_VERSION = "2.0"
 # `doctor`'s own introspection calls (-filters/-encoders/-bsfs/-version) are meant to be fast,
 # bounded, non-media operations; a hang here would silently freeze the one tool meant to report
@@ -1252,7 +1252,7 @@ def _ffmpeg_license(exe: Optional[str]) -> Optional[str]:
 
 # ----------------------------------------------------------------------------- FFmpeg security advisories
 # doctor's `ffmpeg_security`: a small, dated, hand-maintained table of high-severity FFmpeg CVEs and
-# the first upstream point release on each branch that carries the fix. ffmpeg-skill does not ship
+# the first upstream point release on each branch that carries the fix. cutline does not ship
 # FFmpeg, so a user stays exposed to a decoder bug until they upgrade; doctor says so. It reads the
 # table and the local `-version` line only -- no network call, ever (execution.network: false).
 #
@@ -1364,12 +1364,12 @@ def ffmpeg_security(versions: Dict[str, Optional[str]], sources: Optional[Dict[s
 # tool refuses an FFmpeg it can read as older than 6.1 (runner.require_tool).
 MIN_PYTHON = (3, 10)
 MIN_FFMPEG = (6, 1)
-PYTHON_UNSUPPORTED = ("error: Python {v} is not supported since ffmpeg-skill 3.0.0 (3.9 was deprecated in 2.10.9; "
+PYTHON_UNSUPPORTED = ("error: Python {v} is not supported since cutline 3.0.0 (3.9 was deprecated in 2.10.9; "
                       "CPython 3.9 is end of life): use Python 3.10+.")
-FFMPEG_UNSUPPORTED = ("error: FFmpeg {v} is not supported since ffmpeg-skill 3.0.0 (5.x was deprecated in 2.14.0): "
+FFMPEG_UNSUPPORTED = ("error: FFmpeg {v} is not supported since cutline 3.0.0 (5.x was deprecated in 2.14.0): "
                       "use FFmpeg 6.1+.")
 # 4.38.0 deprecates Python 3.10 (#838): a stderr line from doctor and the npx installer, nothing else
-PYTHON_DEPRECATED = ("warning: Python {v} is deprecated since ffmpeg-skill 4.38.0 and 5.0.0 removes it "
+PYTHON_DEPRECATED = ("warning: Python {v} is deprecated since cutline 4.38.0 and 5.0.0 removes it "
                      "(upstream CPython support for 3.10 ended in October 2026): use Python 3.11+.")
 
 
@@ -1614,7 +1614,7 @@ def doctor() -> Dict[str, Any]:
 
     `version` is this INSTALLED COPY's own version (read from its local package.json, same value
     `contract --json`'s `skill.version` reports) -- never fetched from the network or compared
-    against the latest published release. A copy installed with `npx ffmpeg-skill` is not updated
+    against the latest published release. A copy installed with `cutline` is not updated
     automatically; re-run the installer to refresh it, then `doctor` again to confirm the version
     changed. This exists so a stale installed copy is visible locally, not to check for updates.
 
@@ -1908,12 +1908,12 @@ def _tool_usability(state: Dict[str, str], drawtext_crashed: bool = False, cover
 
 # Cross-repository Capability ids (kajisho5/AI-video-production-OS docs/SPEC.md
 # `CapabilityContract.provides`), matching the ids already assigned to these 21 tools in
-# that project's own docs/CAPABILITY_MATRIX.md section 9: "ffmpeg-skill's 21 raw tools ...
+# that project's own docs/CAPABILITY_MATRIX.md section 9: "cutline's 21 raw tools ...
 # are Capabilities in their own right, independent of the higher-level Skills that
-# delegate to them". Each tool's own id is `ffmpeg-skill/<tool>` (a slash, matching every
-# ToolSpec.id here); the Capability id uses a dot - `ffmpeg-skill.<tool>` - the same
+# delegate to them". Each tool's own id is `cutline/<tool>` (a slash, matching every
+# ToolSpec.id here); the Capability id uses a dot - `cutline.<tool>` - the same
 # `<domain>.<verb>`-shaped convention every other Skill's Capability ids use elsewhere in
-# that project (`video.trim`, `audio.gain`, ...), with "ffmpeg-skill" as the domain.
+# that project (`video.trim`, `audio.gain`, ...), with "cutline" as the domain.
 def capability_provides() -> List[Dict[str, str]]:
     return [{"id": f"{SKILL_ID}.{name}", "lifecycle": "EXPERIMENTAL", "tool_id": f"{SKILL_ID}/{name}"} for name in public_tools()]
 
@@ -2242,7 +2242,7 @@ def mcp_input_schema(spec: Dict[str, Any]) -> Dict[str, Any]:
     """Translate a ToolSpec.input_schema into the JSON Schema an MCP tools/list entry carries.
 
     Deterministic and lossless where JSON Schema can express argparse semantics:
-      - properties keep type / enum / default / description / items; the ffmpeg-skill-only keys
+      - properties keep type / enum / default / description / items; the cutline-only keys
         (`cli`, `common`) are dropped, positionals get a "(positional N)" prefix in the description;
       - required fields, mutually exclusive groups (`not required [a, b]` per pair) and required
         groups (`anyOf required`) apply to the structured branch;
@@ -2358,8 +2358,8 @@ def build(detect: bool = True) -> Dict[str, Any]:
             "entrypoints": {
                 "cli": "python3 scripts/<tool>.py [args] [--json] [--dry-run]",
                 "mcp": "python3 mcp/server.py (stdio JSON-RPC; tools/list == this tool list)",
-                "contract": "python3 scripts/_contract.py --json  |  ffmpeg-skill contract --json",
-                "doctor": "python3 scripts/_contract.py doctor --json  |  ffmpeg-skill doctor --json",
+                "contract": "python3 scripts/_contract.py --json  |  cutline contract --json",
+                "doctor": "python3 scripts/_contract.py doctor --json  |  cutline doctor --json",
             },
             "not_provided": ["AI reasoning", "decisions", "production plans", "project IR", "approvals", "network access", "transcription engine"],
         },
@@ -2384,7 +2384,7 @@ def build(detect: bool = True) -> Dict[str, Any]:
             },
             "input_mutation": False,
             "usage_record": {
-                "enabled_by": "FFMPEG_SKILL_USAGE_LOG: unset, empty or 0 = off (the default; nothing is written anywhere); 1 = ffmpeg-skill/usage.jsonl under $XDG_STATE_HOME (default ~/.local/state; %LOCALAPPDATA% on Windows); an absolute path = that file",
+                "enabled_by": "FFMPEG_SKILL_USAGE_LOG: unset, empty or 0 = off (the default; nothing is written anywhere); 1 = cutline/usage.jsonl under $XDG_STATE_HOME (default ~/.local/state; %LOCALAPPDATA% on Windows); an absolute path = that file",
                 "format": "one JSON line appended per tool run, dry runs and refusals included: {tool, version, status (completed | failed), kind (error.kind; usage for a command line argparse refused; internal for a traceback), reason (error.reason), flags (the option names given, sorted, as the tool defines them), seconds, ffmpeg_major}",
                 "never": "an option's value, a positional, a path, a file name, a message or any text the caller gave; nothing leaves the machine",
                 "refused": "a log path that is not absolute, is outside FFMPEG_SKILL_ROOTS (when set), is a path the command line names, or is not a regular file: judged before the run, a diagnostics.warnings entry (usage_record_refused) and no record; an append that fails at exit, or a log that turns out to be a file the run read or wrote, is one stderr line starting 'usage record:', since the document is already printed; never a change to the run's result or exit code",
@@ -2407,11 +2407,11 @@ def build(detect: bool = True) -> Dict[str, Any]:
         "roles": ROLES,
         "idempotency_hints": IDEMPOTENCY,
         "verification_policy": {
-            "probe_first": "run ffmpeg-skill/probe on every input before planning",
+            "probe_first": "run cutline/probe on every input before planning",
             "verify_last": "run the tools named in each ToolSpec.verification after it wrote an artifact",
-            "visual": "when requires_visual_verification is true, run ffmpeg-skill/look on the output and inspect the PNG",
-            "audio_only": "audio-only inputs and audio-only tools never need ffmpeg-skill/look",
-            "check_rows": "ffmpeg-skill/check rows carry kind=format (fix) or kind=judgement (decide with the user), and basis=requirement (can FAIL) or basis=guidance (the platform table's upload length/size limit: WARN at most, the uploader checks the current limit)",
+            "visual": "when requires_visual_verification is true, run cutline/look on the output and inspect the PNG",
+            "audio_only": "audio-only inputs and audio-only tools never need cutline/look",
+            "check_rows": "cutline/check rows carry kind=format (fix) or kind=judgement (decide with the user), and basis=requirement (can FAIL) or basis=guidance (the platform table's upload length/size limit: WARN at most, the uploader checks the current limit)",
         },
         "json_output": {
             "success": {"status": "completed", "exit_code": 0, "stdout": "one JSON document (output_schema)"},
@@ -2515,7 +2515,7 @@ def main() -> int:
         if args.json:
             print(json.dumps(d, indent=2, sort_keys=True))
         else:
-            print(f"ffmpeg-skill {d['version']} (this installed copy; re-run `npx ffmpeg-skill` to refresh it -- copies are not updated automatically)")
+            print(f"cutline {d['version']} (this installed copy; re-run `cutline` to refresh it -- copies are not updated automatically)")
             print(f"python {d['python']}; ffmpeg {d['ffmpeg'] or 'MISSING'}; ffprobe {d['ffprobe'] or 'MISSING'}")
             print(f"FFmpeg build license {d['ffmpeg_license'] or 'unknown'}")
             for name in ("ffmpeg", "ffprobe"):

@@ -2,7 +2,7 @@
 """Build a review page for a render project: the plan, the result, and fields to re-edit it.
 
     python3 scripts/_review.py project.json [--result render.json] [-o project.review] [--overwrite]
-    npx ffmpeg-skill review project.json [--result render.json]
+    cutline review project.json [--result render.json]
 
 Standalone use only (#633): this is not one of the contract's tools and the MCP server does not
 list it, so a caller that owns the review (Velisa) never reaches it. It writes a folder with an
@@ -39,7 +39,7 @@ from _platforms import PLATFORMS  # noqa: E402
 SOURCES: "set[str]" = set()  # every media path the project or the result names, resolved
 BASE = Path.cwd()             # the project's folder, set in main(): a relative output is read from there
 STILLS = "stills"             # the stills live in a folder of their own, which only this tool writes
-STILLS_MARK = ".ffmpeg-skill-review-stills"
+STILLS_MARK = ".cutline-review-stills"
 STILL_TIMEOUT = 120  # seconds for one still or one probe: a stalled read is a missing still, not a hang
 
 

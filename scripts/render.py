@@ -448,7 +448,7 @@ def render_pack(names: List[str], args) -> int:
         verdict = r["check"] + (f" (upload-limit guidance: {'; '.join(r['guidance'])})" if r.get("guidance") else "")
         lines.append("| " + " | ".join(md_cell(c) for c in (r["platform"], r["file"], mb, dur, verdict)) + " |")
     lines += ["", f"{len(rows)} destinations from one edit ({md_line(os.path.basename(args.input))}).",
-              "Rendered by ffmpeg-skill; `report.py --pack` turns this table into an HTML report."]
+              "Rendered by cutline; `report.py --pack` turns this table into an HTML report."]
     if not STATE.dry_run:
         if not outdir.is_dir():
             die(f"pack: the output folder {outdir} does not exist, so the table was not written", kind="input",

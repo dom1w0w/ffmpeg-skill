@@ -1,9 +1,12 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/ffmpeg-skill-horizontal-on-dark.svg">
-    <img src="brand/logo/ffmpeg-skill-horizontal.svg" height="72" alt="ffmpeg-skill">
-  </picture>
-</p>
+# Cutline
+
+> **Cutline** is a 7EightMade rebrand of [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (MIT). Fall down seven. Stand up eight.
+>
+> 7EightMade rebrand of kajisho5/ffmpeg-skill (MIT). Not affiliated with the original author. The [LICENSE](LICENSE) and its copyright notice (Copyright (c) 2026 kajisho5) are kept unchanged. Status: rebrand and agent pipeline integration in progress.
+>
+> Cutline is not published to npm. Run it from a clone: `npm link` registers the `cutline` command, or call `node bin/install.js ...` directly. Do not run `npx cutline`: that npm name belongs to another project.
+>
+> The plugin and Gemini install routes in the Install table use this repository's `plugin` branch, which has not been rebuilt for Cutline yet (unverified).
 
 <p align="center"><b>Give your coding agent a video editor.</b><br>
 Claude Code, Cursor, Codex or any MCP client edits your footage with local FFmpeg, then checks its own output.<br>
@@ -11,47 +14,32 @@ No cloud · No API keys · Python standard library<br>
 <a href="SECURITY.md#what-you-install-and-what-it-touches">What you install and what it touches</a></p>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/"><b>Website</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="docs/use-cases/README.md"><b>Use cases</b></a> ·
   <a href="docs/demos.md">Demos</a> ·
   <a href="#tools">Tools</a> ·
-  <a href="#mcp">MCP</a> ·
-  <a href="https://www.npmjs.com/package/ffmpeg-skill">npm</a>
+  <a href="#mcp">MCP</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml"><img src="https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/kajisho5/ffmpeg-skill"><img src="https://api.scorecard.dev/projects/github.com/kajisho5/ffmpeg-skill/badge" alt="OpenSSF Scorecard"></a>
-  <a href="https://www.npmjs.com/package/ffmpeg-skill"><img src="https://img.shields.io/npm/v/ffmpeg-skill" alt="npm"></a>
-  <a href="https://www.npmjs.com/package/ffmpeg-skill"><img src="https://img.shields.io/npm/dm/ffmpeg-skill" alt="npm downloads per month"></a>
   <a href="#ffmpeg-compatibility"><img src="https://img.shields.io/badge/ffmpeg-6.1%20%7C%207.1%20%7C%208%20%7C%209%20tested-orange" alt="FFmpeg 6.1, 7.1, 8 and 9 tested in CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
-  <a href="https://github.com/sponsors/kajisho5"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Sponsor"></a>
 </p>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/"><img src="brand/og.png" width="720" alt="ffmpeg-skill v4: Edit. Measure. Ship. 41 local FFmpeg tools, 12 stable; your agent does the work. A card shows final.mp4 measured: 59.98 s, 1080x1920, 30 fps, -14.0 LUFS, verified."></a>
+  <img src="brand/og.png" width="720" alt="cutline v4: Edit. Measure. Ship. 41 local FFmpeg tools, 12 stable; your agent does the work. A card shows final.mp4 measured: 59.98 s, 1080x1920, 30 fps, -14.0 LUFS, verified.">
 </p>
 
 <p align="center">
-  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="Install: npx ffmpeg-skill setup"></a>
-  &nbsp;
-  <a href="https://kajisho5.github.io/ffmpeg-skill/#showcase"><img src="brand/button-demos.svg" height="56" alt="Watch the demos"></a>
+  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="Install: cutline setup"></a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/211415"><img src="https://trendshift.io/api/badge/repositories/211415" alt="kajisho5/ffmpeg-skill on Trendshift: GitHub Trending, repository of the day" width="250" height="55"></a>
-  &nbsp;
-  <a href="https://www.star-history.com/kajisho5/ffmpeg-skill"><img src="https://api.star-history.com/badge?repo=kajisho5/ffmpeg-skill&type=rank" alt="Star History: global rank among GitHub repositories" height="55"></a>
-</p>
-
-<p align="center"><b>English</b> · <a href="README.ja.md">日本語</a> · <a href="https://kajisho5.github.io/ffmpeg-skill/?lang=ja">日本語（サイト）</a></p>
+<p align="center"><b>English</b> · <a href="README.ja.md">日本語</a></p>
 
 <p align="center"><b>Use cases, end to end:</b> <a href="docs/use-cases/vertical-short.md">a vertical short with captions</a> · <a href="docs/use-cases/audiogram.md">a podcast as an audiogram</a> · <a href="docs/use-cases/phone-clip.md">cleaning a phone clip</a> · <a href="docs/use-cases/cut-down.md">a cut-down of a long recording</a> · <a href="docs/use-cases/platforms.md">one master, several platforms</a> · <a href="docs/use-cases/two-cameras.md">a talk from two cameras</a></p>
 
 ```bash
-npx ffmpeg-skill
+cutline
 ```
 
 <table>
@@ -66,22 +54,20 @@ npx ffmpeg-skill
 </table>
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/#showcase"><img src="site/media/showcase_talk_en.jpg" width="720" alt="a conference talk laid out with its slides on the left and the speaker on the right"></a><br>
   <sub>Twelve clips edited by asking: colour, slow motion and reframing, a talk laid out with its slides and cut into a captioned short, a pause removed, a green-screen composite, a levelled horizon, and three phone clips (stabilised, a night shot lifted and denoised, 60 fps slowed down). <a href="https://kajisho5.github.io/ffmpeg-skill/#showcase">Watch them</a> (English and Japanese) · <a href="docs/showcase.md">the request and the exact commands</a>. Nine clips are AI-generated with Google Veo; three are shot on a phone.</sub>
 </p>
 
 ### Review page
 
-After an edit, ask your agent for the review page ("show me the review page"), or run `npx ffmpeg-skill review project.json --result run.json` yourself (`python3 scripts/_review.py` from a checkout). It writes one local HTML file. It shows the sources, every step with its checks, the result in a phone frame with the platform's safe area, and a timeline. Press the number of a clip or a caption, write what should change, and copy the instruction it builds back to your agent. Nothing is uploaded; the page speaks English, Japanese, Korean and Chinese.
+After an edit, ask your agent for the review page ("show me the review page"), or run `cutline review project.json --result run.json` yourself (`python3 scripts/_review.py` from a checkout). It writes one local HTML file. It shows the sources, every step with its checks, the result in a phone frame with the platform's safe area, and a timeline. Press the number of a clip or a caption, write what should change, and copy the instruction it builds back to your agent. Nothing is uploaded; the page speaks English, Japanese, Korean and Chinese.
 
 <p align="center">
-  <a href="https://kajisho5.github.io/ffmpeg-skill/#review"><img src="site/media/review_en.png" width="820" alt="the review page: sources and work steps on the left, the source frames and the vertical result with a timeline in the middle, the selected caption and the instruction for the agent on the right"></a><br>
   <sub>The talk above as a vertical short, on the review page (AI-generated footage).</sub>
 </p>
 
 Left half is the input, right half is what the command produced. **[Every before/after demo, with the exact command under each one →](docs/demos.md)** — all of it built by `python3 demos/build.py`, so you can rebuild every frame of it yourself. The pictures come from [demos/footage/](demos/footage/README.md): clips AI-generated with Google Veo (the people and places do not exist) and a few shot on a phone. The sound is synthetic, and a few demos (HDR10, a panorama) use a synthetic picture.
 
-`ffmpeg-skill` is an [Agent Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. It teaches the agent a fixed workflow (probe → edit losslessly where possible → check → verify) and ships **41 tools** that do the actual work with `ffmpeg` / `ffprobe`: cut, join, silence removal, fit to duration and aspect, captions and karaoke, overlays and motion graphics, HDR → SDR and LUTs, audio clean-up and typed dynamics, sync with drift correction, multicam, loudness, delivery checks, whole-edit project rendering, batch folders. Every tool is also callable as an MCP tool (`tools/list` advertises a core 12 by default to keep client context small, with `FFMPEG_SKILL_MCP_FULL=1` listing all 41; every tool is reachable by name through `tools/call` either way), and the whole set is described by a machine-readable contract.
+`cutline` is an [Agent Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. It teaches the agent a fixed workflow (probe → edit losslessly where possible → check → verify) and ships **41 tools** that do the actual work with `ffmpeg` / `ffprobe`: cut, join, silence removal, fit to duration and aspect, captions and karaoke, overlays and motion graphics, HDR → SDR and LUTs, audio clean-up and typed dynamics, sync with drift correction, multicam, loudness, delivery checks, whole-edit project rendering, batch folders. Every tool is also callable as an MCP tool (`tools/list` advertises a core 12 by default to keep client context small, with `FFMPEG_SKILL_MCP_FULL=1` listing all 41; every tool is reachable by name through `tools/call` either way), and the whole set is described by a machine-readable contract.
 
 If `ffmpeg` and `python3` are on your PATH, it works: offline, on footage you would rather not upload.
 
@@ -99,13 +85,13 @@ If `ffmpeg` and `python3` are on your PATH, it works: offline, on footage you wo
 
 ## Standalone, and in an ecosystem
 
-**Standalone**, this is a local FFmpeg engine: probe → edit → verify, `npx ffmpeg-skill` and nothing else. No API key, no account, no other repo required. Everything above and below this section describes that standalone tool, and none of it changes if you never read the rest of this one.
+**Standalone**, this is a local FFmpeg engine: probe → edit → verify, `cutline` and nothing else. No API key, no account, no other repo required. Everything above and below this section describes that standalone tool, and none of it changes if you never read the rest of this one.
 
 **In [kajisho5](https://github.com/kajisho5)'s wider video-production ecosystem**, this repo is the *hands*: it cuts, measures and exports files, and reports back in structured JSON. It does not decide what to cut, whether a deliverable is approvable, what makes a highlight interesting, or what a caption should say (the user's cue text is burned as written, never rewritten to fit) — those are a *brain*'s job, sitting in front of this engine, not inside it.
 
 | You want to... | Use |
 |---|---|
-| Cut / join / measure / export a file right now | **this repo** (`ffmpeg-skill`), standalone |
+| Cut / join / measure / export a file right now | **this repo** (`cutline`), standalone |
 | Decide cut points, approve a deliverable, plan a whole edit | [`video-production-agent`](https://github.com/kajisho5/video-production-agent) / [`AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS) |
 | Build a typed editing graph across a workspace, without writing raw `ffmpeg` | [`video-editing-skill`](https://github.com/kajisho5/video-editing-skill) / [`audio-production-skill`](https://github.com/kajisho5/audio-production-skill) |
 | Put Remotion motion graphics (animated captions, silence jump cuts, audio-peak motion) on a real recording | [`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill): its compositions take their length, fps, frame, silences, scene cuts, audio peaks and beats from this repo's `probe.py`, `silence.py` and `scenes.py`. It verifies its render with `check.py` and `look.py`, composites a graphics layer with `overlay.py` (`--place` for its `--sparse` mode), and delivers through `render.py --template` |
@@ -131,16 +117,16 @@ An agent that "knows FFmpeg" still guesses: it assumes a frame rate, picks a cod
 
 ## Paper
 
-The design discipline behind this skill — per-operation verification for AI agents — is written up as a position paper. The paper scores ffmpeg-skill itself as only partially conformant with the discipline it defines.
+The design discipline behind this skill — per-operation verification for AI agents — is written up as a position paper. The paper scores cutline itself as only partially conformant with the discipline it defines.
 
 Kajiyama, S. (2026). *What Is Verification-Driven Coding? — A Discipline for Not Trusting Generation.* Zenodo. https://doi.org/10.5281/zenodo.23720216
 
 ## Quick start
 
-One command does steps 0 to 2 below: `npx ffmpeg-skill setup` installs the skill for every agent it finds on the machine (`~/.claude`, `~/.cursor`, `~/.codex` or `~/.agents`; Claude Code when it finds none), installs FFmpeg when `ffmpeg` does not run (`brew install ffmpeg-full`, `winget install --id Gyan.FFmpeg -e` or `sudo apt-get install -y ffmpeg`, printed before it runs; `--no-ffmpeg` never runs a package manager), and ends with `doctor`, whose exit status it returns. On a system with none of those three package managers it installs the skill, says FFmpeg is still missing, and exits non-zero. It needs Node 16+ and Python 3.10+, and installs neither.
+One command does steps 0 to 2 below: `cutline setup` installs the skill for every agent it finds on the machine (`~/.claude`, `~/.cursor`, `~/.codex` or `~/.agents`; Claude Code when it finds none), installs FFmpeg when `ffmpeg` does not run (`brew install ffmpeg-full`, `winget install --id Gyan.FFmpeg -e` or `sudo apt-get install -y ffmpeg`, printed before it runs; `--no-ffmpeg` never runs a package manager), and ends with `doctor`, whose exit status it returns. On a system with none of those three package managers it installs the skill, says FFmpeg is still missing, and exits non-zero. It needs Node 16+ and Python 3.10+, and installs neither.
 
 ```bash
-npx ffmpeg-skill setup
+cutline setup
 ```
 
 The same steps one at a time:
@@ -150,18 +136,18 @@ The same steps one at a time:
 sudo apt install ffmpeg
 
 # 1. install the skill for Claude Code (Cursor: --cursor, Codex: --codex, all three: --all)
-npx ffmpeg-skill
+cutline
 
 # 2. check the machine: ffmpeg, ffprobe and every FFmpeg component the tools need
-npx ffmpeg-skill doctor
+cutline doctor
 
 # 3. (for agent frameworks) read the machine-readable contract
-npx ffmpeg-skill contract --json | head -40
+cutline contract --json | head -40
 ```
 
 Captions from speech (`caption.py --transcribe`) need one local speech engine, installed separately. `pip install faster-whisper` is the simplest; the first run downloads its model, and the audio never leaves the machine. Without an engine, everything else works, `doctor` lists the engine as missing optional, and `--transcribe` refuses with the install line for each engine it supports.
 
-Already installed? re-run `npx ffmpeg-skill` to refresh `~/.claude/skills/ffmpeg-skill`. Copies are not updated automatically.
+Already installed? re-run `cutline` to refresh `~/.claude/skills/cutline`. Copies are not updated automatically.
 
 `doctor`'s overall `ok` and a single tool's `usable` are different signals: `ok` is false when anything *some* tool requires is missing, so one missing filter (a plain Homebrew `ffmpeg` without `subtitles`, or a build without libvidstab) turns it false even though most tools still run. Check `doctor --json`'s `tools` field for the per-tool answer, not just `ok`.
 
@@ -197,7 +183,7 @@ spellings work everywhere a platform is named (`youtube-shorts` = `shorts`, `ig`
 The tools also work on their own, from any shell:
 
 ```bash
-S=~/.claude/skills/ffmpeg-skill/scripts
+S=~/.claude/skills/cutline/scripts
 python3 $S/probe.py input.mp4 --compact
 python3 $S/fit.py input.mp4 --duration 60 --method trim --aspect 9:16 --dry-run    # plan a trim and reframe
 python3 $S/export.py input.mp4 --preset reels --json                 # structured result with a probe of the output
@@ -218,7 +204,7 @@ These are the rules the skill file gives the agent and the code enforces.
 1. **Probe first.** No tool decides from the file name. `probe.py` measures duration, fps (with variable-frame-rate detection), resolution, rotation, bit depth, HDR format including Dolby Vision, colour tags and every audio stream before anything is cut.
 2. **Lossless when possible.** `cut.py` and `loudness.py` stream-copy what they do not need to touch (`join.py` re-encodes so it can crossfade and conform mismatched clips; `--copy --transition none` joins clips that already match by stream copy). Re-encoding happens only when it must: frame-accurate cuts, filters, format changes, or a keyframe farther than the tolerance.
 3. **Plan before render.** Every tool takes `--dry-run` (print the ffmpeg command lines, write nothing; `verify` ignores it), `--plan FILE` (the dry run saved as a plan with fingerprinted inputs that `render.py FILE` executes later, refusing if an input changed; `render` and `verify` refuse it), `--json` (structured result with a probe of the output), `--fast` (preview quality), `--progress` (percent and ETA), `--timeout` (a hung ffmpeg is killed and reported, never waited on forever; Ctrl-C or SIGTERM likewise stops the running ffmpeg, removes its partial output and reports `kind: interrupted`) and `--overwrite` (explicit consent before an existing output is replaced). A test runs every tool whose contract says its dry run runs no ffmpeg (`ffmpeg_execution: none`, plus `cut` and `metadata` without their measuring flags) under `--dry-run` behind a fake ffmpeg and asserts that no ffmpeg call happened and no file appeared; another runs every tool the contract says supports `--dry-run` (all but `verify`) behind an ffmpeg that logs each decode, and asserts that no file appeared and that every tool that decoded is one the contract lists as `analysis_only`.
-4. **Machine-readable contract.** `contract --json` describes all 41 tools (and `crop`, an alias of `fit --rect` since 4.19, marked `alias_of`): input schema generated from the parser, output schema, role, required and conditional FFmpeg capabilities, dry-run support, the verification tools to run afterwards, whether a visual check is required, `mutates_input: false`. `provides` lists them by a cross-repository Capability id (`ffmpeg-skill.cut`, `ffmpeg-skill.loudness`, ...) for [`kajisho5/AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS)'s `CapabilityContract.provides` — see `docs/contract.md`.
+4. **Machine-readable contract.** `contract --json` describes all 41 tools (and `crop`, an alias of `fit --rect` since 4.19, marked `alias_of`): input schema generated from the parser, output schema, role, required and conditional FFmpeg capabilities, dry-run support, the verification tools to run afterwards, whether a visual check is required, `mutates_input: false`. `provides` lists them by a cross-repository Capability id (`cutline.cut`, `cutline.loudness`, ...) for [`kajisho5/AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS)'s `CapabilityContract.provides` — see `docs/contract.md`.
 5. **Contract-derived MCP.** `mcp/server.py` builds its `tools/list` from the contract. Tool names, order and `inputSchema` cannot drift from the scripts; a test keeps the two byte-identical.
 6. **Capability detection.** `doctor` reads `ffmpeg -encoders / -decoders / -filters / -bsfs` and reports which of the components the tools need are present on this build (libx264, libass, zscale, loudnorm, xfade, …), before a job fails inside ffmpeg.
 7. **Unknown is not missing.** When a listing cannot be read (a layout the parser does not know, ffmpeg exiting non-zero) the affected capabilities are `unknown`: never `missing`, never silently `available`. An installed filter is not reported absent; a failed detection is not a pass.
@@ -352,12 +338,12 @@ rather than drifting silently. There is no separate `input_schema` file to forge
 ### Machine-readable contract
 
 ```bash
-npx ffmpeg-skill contract --json            # or: python3 scripts/_contract.py --json
-npx ffmpeg-skill contract --json --static   # without environment detection
-npx ffmpeg-skill contract --json --tool cut # one tool's entry under `tools` (repeatable): ~60 KB, not ~950 KB
+cutline contract --json            # or: python3 scripts/_contract.py --json
+cutline contract --json --static   # without environment detection
+cutline contract --json --tool cut # one tool's entry under `tools` (repeatable): ~60 KB, not ~950 KB
 ```
 
-The contract is generated from the code that runs, not maintained beside it. For each of the 41 tools (`ffmpeg-skill/<name>`, and the `crop` alias) it states:
+The contract is generated from the code that runs, not maintained beside it. For each of the 41 tools (`cutline/<name>`, and the `crop` alias) it states:
 
 | Field | Meaning |
 |---|---|
@@ -380,7 +366,7 @@ Next to the tool list the document carries a top-level `deprecated` list (since 
 ### MCP
 
 ```json
-{"mcpServers": {"ffmpeg-skill": {"command": "python3", "args": ["/Users/you/.claude/skills/ffmpeg-skill/mcp/server.py"],
+{"mcpServers": {"cutline": {"command": "python3", "args": ["/Users/you/.claude/skills/cutline/mcp/server.py"],
   "env": {"FFMPEG_SKILL_ROOTS": "/Users/you/Videos"}}}}
 ```
 
@@ -421,18 +407,18 @@ depend on the client and tokenizer.
 ### Capability detection
 
 ```bash
-npx ffmpeg-skill doctor          # human-readable
-npx ffmpeg-skill doctor --json   # available / missing / missing_optional / unknown / detection / errors / tools / gpu_encoders / ffmpeg_security / ffmpeg_tested
-npx ffmpeg-skill doctor --usage  # counts from the local usage record, when FFMPEG_SKILL_USAGE_LOG turned it on
+cutline doctor          # human-readable
+cutline doctor --json   # available / missing / missing_optional / unknown / detection / errors / tools / gpu_encoders / ffmpeg_security / ffmpeg_tested
+cutline doctor --usage  # counts from the local usage record, when FFMPEG_SKILL_USAGE_LOG turned it on
 ```
 
 `doctor` reads `ffmpeg -encoders`, `-decoders`, `-filters` and `-bsfs` and resolves every capability the contract declares against this machine's build. Three states per capability: `available`, `missing`, `unknown`. Exit 0 when everything required is available, 1 when something required is missing, 2 when nothing is proven missing but a required capability is unknown. With detection on (the default), `contract --json` carries the same lists under `capabilities`. `doctor` also reports fonts: the default drawtext family, and `fonts.scripts` — one `available`/`missing`/`unknown` per writing system (ja, zh, ko, ar, he, hi, bn, ta, th, lo, ru, el, latin) with the file it would use — so "can this machine render Korean captions" is answered before the job, not after. `doctor --json`'s `tools` field folds that down to one answer per tool — `{"caption": {"usable": "no", "missing": ["filter:subtitles"], "fix": "..."}, ...}` — so "is `doctor` overall `ok`" and "can I run `caption.py` on this machine" are answered separately: a plain Homebrew `ffmpeg` is `ok` for tools that don't need `subtitles`/`drawtext`/`zscale`, while `caption`'s own `usable` is `"no"`.
 
 `doctor --json`'s `gpu_encoders` reports which GPU-backed encoders (`nvenc`, `videotoolbox`, `qsv`, `vaapi`, `amf`) this ffmpeg *build* was compiled with — read from `-encoders` alone, so it proves the capability shipped, not that the GPU/driver on this machine will actually accept a job (that needs a real encode, which `doctor`'s introspection never runs). It never affects `ok` or any tool's `usable`. The GPU paths a tool uses are opt-in: Apple VideoToolbox on Apple Silicon and, off macOS, NVIDIA NVENC (`h264_nvenc`/`hevc_nvenc`, SDR only, when `ffmpeg -encoders` lists them). `--hw` on every re-encoding tool (h264/hevc/prores on VideoToolbox, SDR h264/hevc on NVENC, AV1 stays on SVT-AV1), `FFMPEG_SKILL_HW=1` to make it this machine's default for everything except `export.py`'s delivery presets (those take `--hw` explicitly, or `render.py --hw` for a whole project). VideoToolbox runs only on Apple Silicon; neither runs by default, except VideoToolbox on a build with no `libx264`/`libx265` (an LGPL ffmpeg that has only `h264_videotoolbox`/`hevc_videotoolbox`): there it is the only encoder, so every re-encoding tool and `export.py`'s presets use it without `--hw`, the result says `hw.source: "auto"`, and `doctor` lists the missing x264/x265 under `covered_by` instead of calling the tools unusable (`--no-hw` still asks for the CPU). It falls back to the CPU encoder — reported in the result's `hw.fallback`/`hw.notes` — when the GPU encoder is not in the build, and when VideoToolbox or NVENC itself refuses a job (a build lists `h264_nvenc` on machines whose driver or GPU then refuses every job) (any other ffmpeg failure is reported as it happened, not retried); every result names the `encoder` that actually ran (`batch.py`, which encodes nothing itself: each `results` row), and a GPU encode adds a `notes` line that its quality is not CRF-equivalent. Measured on an M4 Max, 2–7× faster than x264/x265 `medium`; at matched SSIM (`tests/bench_vt.py`) 1.1–2.9× the bytes on SDR and 1.9–3.5× on HDR, which is why it is a flag and not the default (`docs/design-decisions.md`). NVENC was measured by its contributor on one clip (#694): 2.7× faster than x264, 1.28× the bytes at a slightly higher SSIM. `doctor --json`'s `hw` says whether this machine can run it (`platform_ok`; off macOS, whether the build lists `h264_nvenc` or `hevc_nvenc`) and whether it is the default here (`default_on`).
 
-`doctor` also compares the FFmpeg version with a small, dated table of high-severity FFmpeg CVEs (`doctor --json`'s `ffmpeg_security`; source [ffmpeg.org/security.html](https://ffmpeg.org/security.html), checked 2026-10-22). ffmpeg-skill does not ship FFmpeg, so a decoder bug in the build you have stays yours until you upgrade it. When the version is older than the first upstream release on its branch that carries a fix (today: CVE-2026-8461, the MagicYUV decoder heap write, fixed in 8.0.3, 8.1.2 and 9.0), `doctor` prints one `warning:` line on stderr with the update command and lists it under `ffmpeg_security.warnings`. It is advice, never a failure: `ok`, each tool's `usable` and the exit code do not change. A distribution package (Ubuntu `8.0.1-3ubuntu2`, Debian `+deb13u1`) may carry the fix as a backport under the old version number, so the line says the build is older than the fix, not that it is vulnerable. A version it cannot read (a git snapshot such as `N-12345-g…`) gets no warning, and nothing is fetched: the table ships with the skill.
+`doctor` also compares the FFmpeg version with a small, dated table of high-severity FFmpeg CVEs (`doctor --json`'s `ffmpeg_security`; source [ffmpeg.org/security.html](https://ffmpeg.org/security.html), checked 2026-10-22). cutline does not ship FFmpeg, so a decoder bug in the build you have stays yours until you upgrade it. When the version is older than the first upstream release on its branch that carries a fix (today: CVE-2026-8461, the MagicYUV decoder heap write, fixed in 8.0.3, 8.1.2 and 9.0), `doctor` prints one `warning:` line on stderr with the update command and lists it under `ffmpeg_security.warnings`. It is advice, never a failure: `ok`, each tool's `usable` and the exit code do not change. A distribution package (Ubuntu `8.0.1-3ubuntu2`, Debian `+deb13u1`) may carry the fix as a backport under the old version number, so the line says the build is older than the fix, not that it is vulnerable. A version it cannot read (a git snapshot such as `N-12345-g…`) gets no warning, and nothing is fetched: the table ships with the skill.
 
-**A local usage record, off by default (#689).** `FFMPEG_SKILL_USAGE_LOG=1` (or an absolute file path) makes every tool run append one JSON line to `~/.local/state/ffmpeg-skill/usage.jsonl` (`$XDG_STATE_HOME`; `%LOCALAPPDATA%` on Windows), exactly `{tool, version, status, kind, reason, flags, seconds, ffmpeg_major}`: the tool, the skill version, `completed` or `failed`, the failure's `error.kind` and `error.reason` codes, the names of the options given (never their values), how long it took, and the FFmpeg major version. No path, file name, argument value or text is recorded, and nothing leaves the machine. `npx ffmpeg-skill doctor --usage` prints the counts as JSON, to paste into an issue if you choose; delete the file to remove it. A log that cannot be written is a warning on stderr, never a failed run. Details: [PRIVACY.md](PRIVACY.md#the-usage-record-off-unless-you-turn-it-on).
+**A local usage record, off by default (#689).** `FFMPEG_SKILL_USAGE_LOG=1` (or an absolute file path) makes every tool run append one JSON line to `~/.local/state/cutline/usage.jsonl` (`$XDG_STATE_HOME`; `%LOCALAPPDATA%` on Windows), exactly `{tool, version, status, kind, reason, flags, seconds, ffmpeg_major}`: the tool, the skill version, `completed` or `failed`, the failure's `error.kind` and `error.reason` codes, the names of the options given (never their values), how long it took, and the FFmpeg major version. No path, file name, argument value or text is recorded, and nothing leaves the machine. `cutline doctor --usage` prints the counts as JSON, to paste into an issue if you choose; delete the file to remove it. A log that cannot be written is a warning on stderr, never a failed run. Details: [PRIVACY.md](PRIVACY.md#the-usage-record-off-unless-you-turn-it-on).
 
 ## Gotchas and best practices
 
@@ -590,9 +576,9 @@ Run `doctor --json` and inspect `speech_engines` for Whisper startup checks and 
 - Tone mapping is a judgement, and the result says so (`grade_look` in `unverified`). Compare frames with `look.py`, and try another `--tonemap` if skin or skies look off.
 - An HDR source that only needs to play everywhere may not need converting at all. `--strip-dovi` removes the Dolby Vision layer from an iPhone clip, keeping its HLG picture, with a stream copy.
 
-### How does ffmpeg-skill compare with Remotion?
+### How does cutline compare with Remotion?
 
-ffmpeg-skill edits footage you already have, on this machine, with FFmpeg tools whose flags are a machine-readable contract (`contract --json`). Remotion renders a video from React components. They complement each other: this repository does not call Remotion, and a file Remotion writes is an ordinary input (`probe.py`, `cut.py`, `fit.py`, `export.py`, `check.py`). [`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill) joins the two. It measures the footage with this repo, draws the graphics in Remotion from those measurements, and checks and delivers the result with this repo again. Install both (`npx ffmpeg-skill`, then `npx remotion-ffmpeg-skill`). As with the other skills, the dependency runs one way: it calls these tools, and nothing here calls it. HyperFrames renders a video from HTML and is the same kind of neighbour: a file it writes is an ordinary input too.
+cutline edits footage you already have, on this machine, with FFmpeg tools whose flags are a machine-readable contract (`contract --json`). Remotion renders a video from React components. They complement each other: this repository does not call Remotion, and a file Remotion writes is an ordinary input (`probe.py`, `cut.py`, `fit.py`, `export.py`, `check.py`). [`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill) joins the two. It measures the footage with this repo, draws the graphics in Remotion from those measurements, and checks and delivers the result with this repo again. Install both (`cutline`, then `npx remotion-ffmpeg-skill`). As with the other skills, the dependency runs one way: it calls these tools, and nothing here calls it. HyperFrames renders a video from HTML and is the same kind of neighbour: a file it writes is an ordinary input too.
 
 ### Does it validate the filter graph before running?
 
@@ -643,7 +629,7 @@ and Windows on every pull request, minus the handful of POSIX-shim tests listed 
 [Development](#development). The real-device media corpus
 (`tests/corpus.py`) has been run on Linux and macOS; the full corpus has **not** been run on
 Windows yet, and neither has an install by someone other than the maintainer been reproduced
-there — [issue #143](https://github.com/kajisho5/ffmpeg-skill/issues/143) tracks both. Treat the
+there — [issue #143](https://github.com/dom1w0w/ffmpeg-skill/issues/143) tracks both. Treat the
 numbers below as measured on Linux (and, where stated, macOS), not as a claim about every file
 type on every OS.
 
@@ -759,63 +745,63 @@ Where it can be installed from today. Each route is spelled out below the table.
 
 | Route | For | Command or link |
 |---|---|---|
-| npm | Claude Code, Cursor, Codex skills folders | `npx ffmpeg-skill` ([npmjs.com/package/ffmpeg-skill](https://www.npmjs.com/package/ffmpeg-skill)) |
-| Claude Code plugin | Claude Code 2.1.275 or later (2.1.69 to 2.1.274: the two commands below) | `/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill` |
-| Codex plugin | Codex CLI | `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add ffmpeg-skill@ffmpeg-skill` |
-| Gemini CLI extension | Gemini CLI | `gemini extensions install https://github.com/kajisho5/ffmpeg-skill` |
-| MCP server | clients without a shell | `npx -y ffmpeg-skill mcp` (see [MCP](#mcp)) |
-| MCP Registry | clients that install from the registry | `io.github.kajisho5/ffmpeg-skill` ([entry](https://registry.modelcontextprotocol.io/v0/servers/io.github.kajisho5%2Fffmpeg-skill/versions/latest)); the release workflow publishes a new version there after npm, and a failed registry step leaves the entry on the previous version |
-| GitHub release | a pinned copy | [releases](https://github.com/kajisho5/ffmpeg-skill/releases) |
+| npm | not applicable | Cutline is not published to npm. Use a clone (`npm link`, or `node bin/install.js`). The upstream project publishes its own package; that is not Cutline |
+| Claude Code plugin | Claude Code 2.1.275 or later (2.1.69 to 2.1.274: the two commands below) | `/plugin install cutline --marketplace dom1w0w/ffmpeg-skill` |
+| Codex plugin | Codex CLI | `codex plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add cutline@cutline` |
+| Gemini CLI extension | Gemini CLI | `gemini extensions install https://github.com/dom1w0w/ffmpeg-skill` |
+| MCP server | clients without a shell | `npx -y cutline mcp` (see [MCP](#mcp)) |
+| MCP Registry | not applicable | Cutline is not published to the MCP Registry. Add the server by path (see the MCP section) |
+| GitHub release | a pinned copy | [releases](https://github.com/dom1w0w/ffmpeg-skill/releases) |
 
 Not listed in a directory yet. The Claude plugin directory accepts a plugin that ships scripts or programs only from an organization Anthropic has marked Verified, and there is no way to ask for that yet, so the submission is on hold (the tools are Python files; a text-only build would install nothing that runs). The Cursor Marketplace, the Gemini CLI extension gallery and Glama are submitted and waiting on their review or crawl. This table gains a row when a listing goes live; until then the routes above are the whole list.
 
 ```bash
-npx ffmpeg-skill              # Claude Code   → ~/.claude/skills/ffmpeg-skill
-npx ffmpeg-skill --cursor     # Cursor        → ~/.cursor/skills/ffmpeg-skill
-npx ffmpeg-skill --codex      # Codex         → ~/.agents/skills/ffmpeg-skill (Cursor reads this location too)
-npx ffmpeg-skill --all        # all three
-npx ffmpeg-skill setup        # every agent found on this machine, plus FFmpeg when missing, then doctor
-npx ffmpeg-skill --project    # this project  → ./.claude/skills/ffmpeg-skill
-npx ffmpeg-skill --dir ./my-skills
-npx ffmpeg-skill --uninstall  # remove from the selected targets (--codex also clears the older ~/.codex/skills location)
+cutline              # Claude Code   → ~/.claude/skills/cutline
+cutline --cursor     # Cursor        → ~/.cursor/skills/cutline
+cutline --codex      # Codex         → ~/.agents/skills/cutline (Cursor reads this location too)
+cutline --all        # all three
+cutline setup        # every agent found on this machine, plus FFmpeg when missing, then doctor
+cutline --project    # this project  → ./.claude/skills/cutline
+cutline --dir ./my-skills
+cutline --uninstall  # remove from the selected targets (--codex also clears the older ~/.codex/skills location)
 ```
 
 As a Claude Code plugin (no Node needed, updates with `claude plugin update`). This repository is its own plugin marketplace:
 
 ```bash
-/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill      # in Claude Code 2.1.275 or later
-claude plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin   # 2.1.69 to 2.1.274: add the marketplace,
-claude plugin install ffmpeg-skill@ffmpeg-skill                               # then install from it
+/plugin install cutline --marketplace dom1w0w/ffmpeg-skill      # in Claude Code 2.1.275 or later
+claude plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin   # 2.1.69 to 2.1.274: add the marketplace,
+claude plugin install cutline@cutline                               # then install from it
 ```
 
 The same repository installs as a plugin in two more hosts (checked against Codex CLI 0.167 and Gemini CLI 0.68):
 
 ```bash
-codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin   # Codex: add the marketplace,
-codex plugin add ffmpeg-skill@ffmpeg-skill                                   # then the plugin
-gemini extensions install https://github.com/kajisho5/ffmpeg-skill   # Gemini CLI (clones the whole repository, see below)
+codex plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin   # Codex: add the marketplace,
+codex plugin add cutline@cutline                                   # then the plugin
+gemini extensions install https://github.com/dom1w0w/ffmpeg-skill   # Gemini CLI (clones the whole repository, see below)
 ```
 
 An agent-agnostic marketplace at [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) points at the same release-built `plugin` branch directory as the Claude marketplace. Codex can add it without a sparse checkout of `.claude-plugin` (checked against Codex CLI 0.171.0):
 
 ```bash
-codex plugin marketplace add kajisho5/ffmpeg-skill
-codex plugin add ffmpeg-skill@ffmpeg-skill
+codex plugin marketplace add dom1w0w/ffmpeg-skill
+codex plugin add cutline@cutline
 ```
 
-Those hosts find a plugin's skill only at `skills/ffmpeg-skill/SKILL.md`, a generated copy of the root `SKILL.md` (`.github/scripts/build_plugin_skill.py`; a test fails when it is stale). A Cursor plugin manifest (`.cursor-plugin/plugin.json`) is in the repository for the Cursor Marketplace; it follows Cursor's reference and has not been through their review yet. The Codex manifest is [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json); Claude and Cursor manifests are unchanged.
+Those hosts find a plugin's skill only at `skills/cutline/SKILL.md`, a generated copy of the root `SKILL.md` (`.github/scripts/build_plugin_skill.py`; a test fails when it is stale). A Cursor plugin manifest (`.cursor-plugin/plugin.json`) is in the repository for the Cursor Marketplace; it follows Cursor's reference and has not been through their review yet. The Codex manifest is [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json); Claude and Cursor manifests are unchanged.
 
-The plugin namespaces the skill as `ffmpeg-skill:ffmpeg-skill`. The manifests are [.claude-plugin/plugin.json](.claude-plugin/plugin.json), whose version follows every release automatically, and [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) (and the matching [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), which name the `ffmpeg-skill/` directory of the `plugin` branch: the 2.7 MB a running skill reads, rebuilt by every release, and not the 28 MB repository. `--sparse .claude-plugin` keeps the Claude marketplace checkout small as well (measured at 3.4.0: 1.1 MB instead of 50 MB in Claude Code 2.1.322, 2.2 MB instead of 66 MB in Codex 0.167); without it the install is the same and only that checkout is larger. A `git-subdir` source needs Claude Code 2.1.69 or later (2.1.288 or later where git is older than 2.39, such as Ubuntu 22.04, by Claude Code's changelog; not run here); on anything older, update Claude Code or use `npx ffmpeg-skill`. Before 2.17.1 the README's one-line `claude plugin install kajisho5/ffmpeg-skill` could not work, because there was no marketplace file.
+The plugin namespaces the skill as `cutline:cutline`. The manifests are [.claude-plugin/plugin.json](.claude-plugin/plugin.json), whose version follows every release automatically, and [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) (and the matching [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), which name the `cutline/` directory of the `plugin` branch: the 2.7 MB a running skill reads, rebuilt by every release, and not the 28 MB repository. `--sparse .claude-plugin` keeps the Claude marketplace checkout small as well (measured at 3.4.0: 1.1 MB instead of 50 MB in Claude Code 2.1.322, 2.2 MB instead of 66 MB in Codex 0.167); without it the install is the same and only that checkout is larger. A `git-subdir` source needs Claude Code 2.1.69 or later (2.1.288 or later where git is older than 2.39, such as Ubuntu 22.04, by Claude Code's changelog; not run here); on anything older, update Claude Code or use `cutline`. Before 2.17.1 the README's one-line `claude plugin install dom1w0w/ffmpeg-skill` could not work, because there was no marketplace file.
 
 Gemini CLI is the exception to that size: `gemini extensions install` with a repository URL clones the default branch, so that install is the whole repository (about 28 MB: tests, evals, the demo gallery), not the plugin branch. It works, and it is the only route here that copies more than the skill needs.
 
-Without Node: clone this repository and copy `SKILL.md`, `package.json`, `LICENSE`, `scripts/`, `templates/`, `mcp/`, `references/` and the one file `docs/contract.md` into your agent's skills directory. That is the set `npx ffmpeg-skill` installs, plus `references/process-pitfalls.md`, a maintainer diary the package leaves out. Do not copy the rest of `docs/`: in a clone it is about 14 MB of demo-gallery GIFs that no tool reads. Without `templates/` no `--template` renders, and without `package.json` the contract reports its version as unknown.
+Without Node: clone this repository and copy `SKILL.md`, `package.json`, `LICENSE`, `scripts/`, `templates/`, `mcp/`, `references/` and the one file `docs/contract.md` into your agent's skills directory. That is the set `cutline` installs, plus `references/process-pitfalls.md`, a maintainer diary the package leaves out. Do not copy the rest of `docs/`: in a clone it is about 14 MB of demo-gallery GIFs that no tool reads. Without `templates/` no `--template` renders, and without `package.json` the contract reports its version as unknown.
 
 After installing:
 
 ```bash
-npx ffmpeg-skill doctor           # every required FFmpeg component present?
-npx ffmpeg-skill contract --json  # what the agent framework will see
+cutline doctor           # every required FFmpeg component present?
+cutline contract --json  # what the agent framework will see
 ```
 
 FFmpeg itself:
@@ -836,14 +822,14 @@ FFmpeg itself:
 Releases are frequent (often several a week). Use the update method that matches how you installed the skill.
 
 ```bash
-grep '"version"' ~/.claude/skills/ffmpeg-skill/package.json   # the version installed (Cursor: ~/.cursor/skills, Codex: ~/.agents/skills)
-npm view ffmpeg-skill version                                  # the latest release
-npx ffmpeg-skill@latest setup                                   # install or refresh for each detected agent home; if FFmpeg is missing, may run the system package manager
-npx ffmpeg-skill@latest setup --preview                         # list skill destinations and the FFmpeg action; do not install or run doctor
-npx ffmpeg-skill@latest setup --no-ffmpeg                       # install the skill without a package manager; still runs doctor (nonzero if FFmpeg is missing)
-npx ffmpeg-skill@latest --cursor                                # one home agent without setup (also --claude, --codex); skips doctor
-npx ffmpeg-skill@latest --project                               # run from the same project directory
-npx ffmpeg-skill@latest --dir ./my-skills                        # use the same parent directory as before
+grep '"version"' ~/.claude/skills/cutline/package.json   # the version installed (Cursor: ~/.cursor/skills, Codex: ~/.agents/skills)
+npm view cutline version                                  # the latest release
+cutline@latest setup                                   # install or refresh for each detected agent home; if FFmpeg is missing, may run the system package manager
+cutline@latest setup --preview                         # list skill destinations and the FFmpeg action; do not install or run doctor
+cutline@latest setup --no-ffmpeg                       # install the skill without a package manager; still runs doctor (nonzero if FFmpeg is missing)
+cutline@latest --cursor                                # one home agent without setup (also --claude, --codex); skips doctor
+cutline@latest --project                               # run from the same project directory
+cutline@latest --dir ./my-skills                        # use the same parent directory as before
 ```
 
 On managed machines, start with `setup --preview` to see the selected skill directories and
@@ -851,34 +837,34 @@ the package-manager action, if any. It checks whether `ffmpeg -version` runs but
 write skill files, run a package manager, or run `doctor`. Add `--no-ffmpeg` to preview an
 installation that will not use a package manager. `npx` itself can fetch the npm package before
 the preview starts. To check an already installed or unpacked package offline, run
-`node /path/to/ffmpeg-skill/bin/install.js setup --preview`. Once approved, omit `--preview`
+`node /path/to/cutline/bin/install.js setup --preview`. Once approved, omit `--preview`
 to perform the installation.
 
 For plugin and extension installs:
 
 | Host | Update | Uninstall |
 |---|---|---|
-| Claude Code | Run `claude plugin marketplace update ffmpeg-skill`, then `claude plugin update ffmpeg-skill@ffmpeg-skill`. Restart Claude Code to apply the update. | Run `claude plugin uninstall ffmpeg-skill@ffmpeg-skill`. |
-| Codex CLI | On 0.167.0, run `codex plugin marketplace upgrade ffmpeg-skill`. When the configured marketplace yields an upgraded root, Codex attempts to refresh the cache for the existing configured plugin installation. | Run `codex plugin remove ffmpeg-skill@ffmpeg-skill`. |
-| Gemini CLI | Run `gemini extensions update ffmpeg-skill` to pull changes from the source. | Run `gemini extensions uninstall ffmpeg-skill`. Restart the Gemini CLI session after either change. |
+| Claude Code | Run `claude plugin marketplace update cutline`, then `claude plugin update cutline@cutline`. Restart Claude Code to apply the update. | Run `claude plugin uninstall cutline@cutline`. |
+| Codex CLI | On 0.167.0, run `codex plugin marketplace upgrade cutline`. When the configured marketplace yields an upgraded root, Codex attempts to refresh the cache for the existing configured plugin installation. | Run `codex plugin remove cutline@cutline`. |
+| Gemini CLI | Run `gemini extensions update cutline` to pull changes from the source. | Run `gemini extensions uninstall cutline`. Restart the Gemini CLI session after either change. |
 
 For a Claude Code project or local install, add the matching `--scope project` or `--scope local` to both `claude plugin update` and `claude plugin uninstall`. Before Claude Code 2.1.281, `plugin update` defaults to user scope when the flag is omitted.
 
 On Codex CLI 0.167.0, if the marketplace is already current but the cached plugin is still old,
-rerun `codex plugin add ffmpeg-skill@ffmpeg-skill` after the release reaches the `plugin` branch.
+rerun `codex plugin add cutline@cutline` after the release reaches the `plugin` branch.
 This refreshes the cache without a separate uninstall and sets the plugin to enabled in your Codex user config.
 
 A copy made by hand (see "Without Node" above) is updated by copying the same files again from a newer clone or release, replacing the old ones.
 
-`npx ffmpeg-skill@4.1.3` installs that exact version, for a setup that should not move. What changed between two versions is in [CHANGELOG.md](CHANGELOG.md), one short section per release. Within 4.x an update does not break a call to one of the 12 stable tools (see [Stability](#stability)).
+`cutline@4.1.3` installs that exact version, for a setup that should not move. What changed between two versions is in [CHANGELOG.md](CHANGELOG.md), one short section per release. Within 4.x an update does not break a call to one of the 12 stable tools (see [Stability](#stability)).
 
 ### Troubleshooting an installed copy
 
-Run these checks in the environment that runs the skill, not just in a separate shell. Run the first command from the directory that holds the installed copy's `scripts/`: the skill's own directory for a copy made by `npx ffmpeg-skill`, a Claude Code plugin or a copy by hand, and the plugin's top directory (the one that contains `skills/`) for the Codex plugin:
+Run these checks in the environment that runs the skill, not just in a separate shell. Run the first command from the directory that holds the installed copy's `scripts/`: the skill's own directory for a copy made by `cutline`, a Claude Code plugin or a copy by hand, and the plugin's top directory (the one that contains `skills/`) for the Codex plugin:
 
 ```bash
 python3 scripts/_contract.py doctor --json  # from the directory that holds scripts/
-npx ffmpeg-skill doctor --json              # checks the invoked npm package, not a plugin copy
+cutline doctor --json              # checks the invoked npm package, not a plugin copy
 ```
 
 - **It works in my terminal but not in my agent.** Compare `ffmpeg_path` and `ffprobe_path` against the binaries seen by the agent (a copy older than 3.13.0 does not report them: update it first, see [Updating](#updating)). Use both binaries from the same build, and restart the host after changing the PATH it inherits. If the direct Python command fails, check `python3 --version` (3.10 or newer); on Windows, use `python` or `py -3` if `python3` is unavailable.
@@ -914,7 +900,7 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 
 `tests/test_contract.py` runs on all three OSes, but some of its tests put a fake `ffmpeg` or `ffprobe` (a `#!/bin/sh` script on a PATH shim) in front of the real one — to record every call under `--dry-run`, to force specific FFmpeg 6/7/8/9 fixture layouts through `doctor`'s parser, to report an old version, to hang or fail on cue — or need what Windows does not have or does differently (SIGTERM, unprivileged symlinks, a line break or a backslash in a file name). Those tests, among them `test_dry_run_never_runs_ffmpeg_and_writes_nothing` and the whole `DoctorDetectionTests` class, skip there (`skipIf`, or `skipTest` inside the test) and show as `skipped`, not silently absent, in the Windows job's log; `grep -n 'os.name == "nt"\|platform.system() == "Windows"' tests/test_contract.py` finds their conditions, among the suite's other platform branches. The rest — contract schema, `reencodes_*`, `doctor.tools`, MCP derivation, and the tools exercised through the contract, including `cut.py`'s provenance fields — runs against the real Windows `ffmpeg` on every PR. See [references/ci-platform-pitfalls.md](references/ci-platform-pitfalls.md) for this and other per-OS behaviour differences already diagnosed, before spending a CI cycle re-diagnosing a platform-only failure.
 
-**Releasing** is fully automated end to end, including the version number itself — a PR never needs to touch `package.json` or the version in `docs/contract.md`. `CHANGELOG.md` is different: the release writes the version heading and one line per merged PR, but a `feat` PR writes its own notes as a fragment file under `changelog.d/` (CONTRIBUTING.md, `changelog.d/README.md`), which the release folds into the new section, and a PR that closes an issue must name that issue in `CHANGELOG.md` or `test_changelog_mentions_every_closed_issue_since_last_tag` fails. Once a PR merges to `main`, `.github/workflows/release.yml` takes it from there: if nobody bumped the version by hand, it resolves the next version with [.github/scripts/resolve_version.py](.github/scripts/resolve_version.py). What that script reads, its rules, their exceptions and the incidents behind them are written once, in its docstring, and `test_release_version_resolver_rules` and `test_release_version_resolver_does_not_depend_on_a_pr_title` pin them; they are not restated here. Most PRs don't need a label added by hand: `release-drafter.yml`'s `autolabel` job applies one automatically from the PR's title/changed files (`Fix ...` → `fix`, `Add ...`/`feat ...` → `feature`, `docs`/`.md`/`.github/`/`build(deps)` changes → `chore`) as soon as it's opened — add a label yourself only to override that. **A major version is never chosen automatically**: no label rule produces `major`, and the workflow refuses to auto-bump across a major boundary even if someone applies that label — a real major release is a deliberate `package.json` bump in a PR, which the manual path below already handles. It bumps `package.json`, `.claude-plugin/plugin.json`, `docs/contract.md` and `docs/roadmap.md`'s released-version sentence, writes a `CHANGELOG.md` section listing those PRs (and any issues they closed), and pushes that commit to `main` itself. If another PR merged while the bump was being prepared, the push is refused and that run releases nothing: the newer merge's own run, queued behind it, starts from `main`'s tip and releases both (the bump is never rebased onto a merge it did not read). After the tag it also asks `pages.yml` to rebuild the site, because the bump commit carries `[skip ci]` and would otherwise leave the site on the previous version. Either way — auto-bumped or hand-bumped in the PR — it then creates the `vX.Y.Z` tag, publishes a GitHub Release with notes extracted from `CHANGELOG.md`'s matching section, and publishes the package to npm. A PR that still wants to write its own version bump and `CHANGELOG.md` prose (e.g. to explain the "why" of a release by hand) can — the automation only fills in when nobody made that call already. A push to `main` with nothing new to release creates no tag, Release or npm publish; its MCP Registry step still asks npm and the registry about `server.json`'s version and publishes the entry only when npm has that version and the registry does not, which is how a later run finishes an entry an earlier one failed to publish. npm publishing needs an `NPM_TOKEN` repo secret (an npm access token with publish rights on this package) — without it the tag and GitHub Release still happen, only the npm step is skipped. A repo that depends on this one (an editing skill, an agent) should pin an `ffmpeg-skill` version by tag or npm version, not by tracking `main` — a merged-but-not-yet-released commit on `main` can be ahead of the last published npm version for the few minutes between merge and this workflow completing.
+**Releasing** is fully automated end to end, including the version number itself — a PR never needs to touch `package.json` or the version in `docs/contract.md`. `CHANGELOG.md` is different: the release writes the version heading and one line per merged PR, but a `feat` PR writes its own notes as a fragment file under `changelog.d/` (CONTRIBUTING.md, `changelog.d/README.md`), which the release folds into the new section, and a PR that closes an issue must name that issue in `CHANGELOG.md` or `test_changelog_mentions_every_closed_issue_since_last_tag` fails. Once a PR merges to `main`, `.github/workflows/release.yml` takes it from there: if nobody bumped the version by hand, it resolves the next version with [.github/scripts/resolve_version.py](.github/scripts/resolve_version.py). What that script reads, its rules, their exceptions and the incidents behind them are written once, in its docstring, and `test_release_version_resolver_rules` and `test_release_version_resolver_does_not_depend_on_a_pr_title` pin them; they are not restated here. Most PRs don't need a label added by hand: `release-drafter.yml`'s `autolabel` job applies one automatically from the PR's title/changed files (`Fix ...` → `fix`, `Add ...`/`feat ...` → `feature`, `docs`/`.md`/`.github/`/`build(deps)` changes → `chore`) as soon as it's opened — add a label yourself only to override that. **A major version is never chosen automatically**: no label rule produces `major`, and the workflow refuses to auto-bump across a major boundary even if someone applies that label — a real major release is a deliberate `package.json` bump in a PR, which the manual path below already handles. It bumps `package.json`, `.claude-plugin/plugin.json`, `docs/contract.md` and `docs/roadmap.md`'s released-version sentence, writes a `CHANGELOG.md` section listing those PRs (and any issues they closed), and pushes that commit to `main` itself. If another PR merged while the bump was being prepared, the push is refused and that run releases nothing: the newer merge's own run, queued behind it, starts from `main`'s tip and releases both (the bump is never rebased onto a merge it did not read). After the tag it also asks `pages.yml` to rebuild the site, because the bump commit carries `[skip ci]` and would otherwise leave the site on the previous version. Either way — auto-bumped or hand-bumped in the PR — it then creates the `vX.Y.Z` tag, publishes a GitHub Release with notes extracted from `CHANGELOG.md`'s matching section, and publishes the package to npm. A PR that still wants to write its own version bump and `CHANGELOG.md` prose (e.g. to explain the "why" of a release by hand) can — the automation only fills in when nobody made that call already. A push to `main` with nothing new to release creates no tag, Release or npm publish; its MCP Registry step still asks npm and the registry about `server.json`'s version and publishes the entry only when npm has that version and the registry does not, which is how a later run finishes an entry an earlier one failed to publish. npm publishing needs an `NPM_TOKEN` repo secret (an npm access token with publish rights on this package) — without it the tag and GitHub Release still happen, only the npm step is skipped. A repo that depends on this one (an editing skill, an agent) should pin an `cutline` version by tag or npm version, not by tracking `main` — a merged-but-not-yet-released commit on `main` can be ahead of the last published npm version for the few minutes between merge and this workflow completing.
 
 **A version that was tagged but never reached npm** (the npm step failed; a re-run of that release sees the tag and skips the publish) is finished by dispatching the same workflow on its tag: `gh workflow run release.yml --ref vX.Y.Z -f version=X.Y.Z`. That runs only the workflow's `recover` job. It refuses a version that is not `X.Y.Z`, has no tag, or that npm already has, and a run whose commit is not the tagged one: the npm provenance attestation names the run's commit, so it must be the commit the package is built from. It publishes with `--provenance` under the `latest` dist-tag when the version is above every stable (non-prerelease) version npm has, and under `backport` otherwise, so `latest` never moves back. Then it publishes the `plugin` branch when no commit there is for this version and the branch's tip is older, and the MCP Registry entry when the registry does not list the version (never for a `backport`). The GitHub Release is left as it is. A tag cut before the job was added (#448; every tag up to v3.6.3) has no `recover` job at its commit and cannot be recovered this way.
 
@@ -950,7 +936,7 @@ If this skill saves you time, you can help keep it maintained through [GitHub Sp
 
 [MIT](LICENSE)
 
-ffmpeg-skill runs your FFmpeg build as a separate executable. FFmpeg has its own license.
+cutline runs your FFmpeg build as a separate executable. FFmpeg has its own license.
 Its LGPL builds can include encoders such as SVT-AV1 or VideoToolbox when available.
 Builds with GPL components such as libx264, libx265 or libvidstab use GPL terms.
 That affects the default x264/x265 encoding paths and the vid.stab filters used by

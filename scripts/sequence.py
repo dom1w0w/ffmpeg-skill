@@ -244,7 +244,7 @@ def main() -> int:
     else:
         out_w, out_h = even(sw), even(sh)
 
-    with tempfile.TemporaryDirectory(prefix="ffmpeg-skill-sequence-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="cutline-sequence-") as tmp:
         list_path = Path(tmp) / "frames.txt"
         if STATE.plan:
             STATE.plan_generated_inputs.add(str(list_path))

@@ -374,7 +374,7 @@ def main() -> int:
 
     total = sum(len(e["steps"]) for e in results)
     failed = sum(1 for e in results for s in e["steps"] if not s["ok"])
-    lines = ["# ffmpeg-skill verification", "", f"{len(files)} files, {total} steps, {failed} failed", ""]
+    lines = ["# cutline verification", "", f"{len(files)} files, {total} steps, {failed} failed", ""]
     for e in results:
         p = e.get("probe", {})
         v, a = p.get("video", {}), p.get("audio", {})

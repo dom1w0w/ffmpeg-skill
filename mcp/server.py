@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ffmpeg-skill as an MCP server (stdio, JSON-RPC 2.0) — standard library only.
+"""cutline as an MCP server (stdio, JSON-RPC 2.0) — standard library only.
 
 Every public script in ../scripts becomes a callable tool, but tools/list defaults to
 advertising only the core 12 (_contract.MCP_CORE_TOOLS) to keep the schema dump small;
@@ -13,7 +13,7 @@ as an argv list. Results are the script's --json output.
 Run:
   python3 mcp/server.py                         # stdio transport
 Claude Desktop / Claude Code config example:
-  {"mcpServers": {"ffmpeg-skill": {"command": "python3", "args": ["/path/to/ffmpeg-skill/mcp/server.py"]}}}
+  {"mcpServers": {"cutline": {"command": "python3", "args": ["/path/to/cutline/mcp/server.py"]}}}
   On Windows, use "python" instead of "python3" unless Python was installed from the Microsoft
   Store (a python.org install exposes python/py, not python3) -- see README.md's MCP section.
 """
@@ -242,7 +242,7 @@ def handle(req: Dict[str, Any], on_start: Any = None, on_progress: Any = None) -
         # descriptions verbatim; it's server-wide, not per-tool, so it now lives here once instead
         # -- `tools/list` descriptions stay each tool's own one-line sentence.
         return {"protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {}, "prompts": {}},
-                "serverInfo": {"name": "ffmpeg-skill", "version": version()},
+                "serverInfo": {"name": "cutline", "version": version()},
                 "instructions": _contract.MCP_STRUCTURED_NOTE}
     if method == "tools/list":
         return {"tools": tool_list()}

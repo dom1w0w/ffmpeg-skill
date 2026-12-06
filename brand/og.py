@@ -3,7 +3,7 @@
 
 The card states how many tools there are and how many are stable. Those two numbers are read from
 the contract, never typed here, and the line that carries them is written into the PNG as a tEXt
-chunk (keyword `ffmpeg-skill:text`), so a test can compare the picture's words with the contract
+chunk (keyword `cutline:text`), so a test can compare the picture's words with the contract
 without reading pixels (tests/test_contract.py, `test_the_social_card_says_the_contracts_tool_count`).
 When the count changes, that test fails until the card is drawn again:
 
@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "brand" / "og.png"
 COPIES = (ROOT / "site" / "brand" / "og.png",)
-KEY = b"ffmpeg-skill:text"
+KEY = b"cutline:text"
 W, H = 1280, 640
 BASE = (12, 12, 16)
 # three soft lights over the base: centre, spread (x, y) and colour at the centre
@@ -140,14 +140,14 @@ def graph(f, line):
         "drawbox=x=64:y=72:w=2:h=23:c=white:t=fill", "drawbox=x=80:y=72:w=13:h=23:c=white:t=fill",
         "drawbox=x=77:y=71:w=2:h=25:c=0xb4b4b8:t=fill", "drawbox=x=75:y=80:w=6:h=7:c=0x0c0c10:t=fill",
         "drawbox=x=76:y=81:w=4:h=5:c=0x17d16a:t=fill",
-        text(f["semibold"], "ffmpeg-skill", 97, "89-ascent", 17, "white"),
+        text(f["semibold"], "cutline", 97, "89-ascent", 17, "white"),
         text(f["display"], "Edit. Measure.", 62, "403-ascent", 84, "white"),
         text(f["display"], "Ship.", 62, "480-ascent", 84, "white"),
         text(f["medium"], line, 66, "552-ascent", 20, "0xc7ccd4"),
         text(f["bold"], "FINAL.MP4 · MEASURED", 815, "157-ascent", 12, "0x7e848c"),
         text(f["bold"], "● VERIFIED", 829, "382-ascent", 15, "0x0c0c10"),
         text(f["mono_bold"], "$", 937, "538-ascent", 18, "0x17d16a"),
-        text(f["mono_bold"], "npx ffmpeg-skill setup", 960, "538-ascent", 18, "white"),
+        text(f["mono_bold"], "cutline setup", 960, "538-ascent", 18, "white"),
     ]
     for i, (label, value) in enumerate(ROWS):
         y = 187 + 44 * i

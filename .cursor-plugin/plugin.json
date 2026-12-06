@@ -1,13 +1,13 @@
 {
-  "name": "ffmpeg-skill",
-  "displayName": "ffmpeg-skill",
+  "name": "cutline",
+  "displayName": "cutline",
   "description": "Local FFmpeg video/audio editing for coding agents: 41 tools with a machine-readable contract and MCP server, capability detection, probe-first / verify-last workflow. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
   "version": "4.40.9",
   "author": {
     "name": "kajisho5"
   },
-  "homepage": "https://github.com/kajisho5/ffmpeg-skill",
-  "repository": "https://github.com/kajisho5/ffmpeg-skill",
+  "homepage": "https://github.com/dom1w0w/ffmpeg-skill",
+  "repository": "https://github.com/dom1w0w/ffmpeg-skill",
   "license": "MIT",
   "keywords": [
     "ffmpeg",

@@ -1,5 +1,5 @@
 ---
-name: ffmpeg-skill
+name: cutline
 description: 'Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying "edit". Needs FFmpeg 6.1+ and Python 3.10+; stdlib only, no cloud.'
 ---
 
@@ -10,7 +10,7 @@ description: 'Edit video and audio with local FFmpeg: cut, join, reframe, speed,
 > (`references/...`, `docs/...`, `templates/...`, `scripts/...`) is under that root too, not
 > next to this file.
 
-# ffmpeg-skill
+# cutline
 
 ## Quick start
 

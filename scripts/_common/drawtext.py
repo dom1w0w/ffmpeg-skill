@@ -253,7 +253,7 @@ def drawtext_line_metrics(lines: "List[str]", font_opt: str, fontsize: int) -> "
     from _common.emit import die
     from _common.runner import flush_drawtext_textfiles, run_analysis
     out: "List[Optional[Dict[str, float]]]" = [None] * len(lines)
-    with tempfile.TemporaryDirectory(prefix="ffmpeg-skill-measure-") as td:
+    with tempfile.TemporaryDirectory(prefix="cutline-measure-") as td:
         chain = []
         for i, line in enumerate(lines):
             if line:

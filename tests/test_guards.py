@@ -842,8 +842,8 @@ def _slot_negatives(slot: str) -> "tuple[list[str], list[str]]":
         neg += [f"I will {stem} the clip", f"execute pre{stem} and {stem}s", f"$ python3 scripts/auto_{stem}.py a",
                 f"$ python3 scripts/short{stem}.py a", f"$ python3 scripts/pre-{stem}.py a", f"$ python3 scripts/{stem}_x.py a",
                 f"$ python3 scripts/x.{stem}.py a", f"$ ls {stem}.pyc {stem}.py.bak {stem}.mp4", f"$ python3 scripts/{stem.capitalize()}.py a"
-                if stem.capitalize() != stem else f"$ python3 scripts/{stem.upper()}.py a", f"mcp__ffmpeg-skill__{stem}_x", f"mcp__ffmpeg-skill__x{stem}"]
-        pos += [f"$ python3 scripts/{stem}.py in.mp4 --json"] + ([f"mcp__ffmpeg-skill__{stem}"] if not alt.endswith(".py") else [])
+                if stem.capitalize() != stem else f"$ python3 scripts/{stem.upper()}.py a", f"mcp__cutline__{stem}_x", f"mcp__cutline__x{stem}"]
+        pos += [f"$ python3 scripts/{stem}.py in.mp4 --json"] + ([f"mcp__cutline__{stem}"] if not alt.endswith(".py") else [])
     return neg, pos
 
 

@@ -1,0 +1,300 @@
+Script started on 2026-12-06 07:16:34-06:00 [COMMAND="bash demo/run_demo.sh" <not executed on terminal>]
+# Cutline demo run 2026-12-06 07:16 CST on Linux x86_64, ffmpeg version 7.1.5-0+deb13u1, Python 3.13.5
+
+$ cutline doctor
+warning: ffmpeg 7.1.5-0+deb13u1 is older than the first upstream FFmpeg release that fixes CVE-2026-8461 (MagicYUV decoder heap out-of-bounds write, CVSS 8.8; no 7.1 release is listed with the fix; the oldest that has it is 8.0.3). A distribution package may have backported the fix without changing the upstream version, so this is not proof the build is vulnerable: update it (sudo apt update && sudo apt install --only-upgrade ffmpeg). Source: https://ffmpeg.org/security.html, checked 2026-10-22.
+cutline 4.40.9 (this installed copy; re-run `cutline` to refresh it -- copies are not updated automatically)
+python 3.13.5; ffmpeg 7.1.5-0+deb13u1; ffprobe 7.1.5-0+deb13u1
+FFmpeg build license GPL-2.0-or-later
+ok: 95 capabilities available, 0 required missing, 1 optional missing
+missing required: none
+missing optional: external:parakeet
+GPU-backed encoders in this build: 16 (only --hw / FFMPEG_SKILL_HW=1 use one: VideoToolbox on Apple Silicon, h264_nvenc/hevc_nvenc off macOS; names in doctor --json)
+fonts: 'DejaVu Sans' available; renders ja zh ko ar he hi bn pa gu ta te ml si th lo my ru el vi; no font for kn km; emoji none
+full detail: doctor --json (capability lists, per-tool `usable`, fix hints)
+[exit 0]
+
+$ python3 scripts/probe.py /workspace/forks/ffmpeg-skill/demo/sample.mp4
+{
+  "file": "/workspace/forks/ffmpeg-skill/demo/sample.mp4",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration": 12.2,
+  "start_time": 0.0,
+  "size_bytes": 559418,
+  "bitrate": 366831,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 640,
+    "height": 360,
+    "display_aspect": "16:9",
+    "sample_aspect_ratio": "1:1",
+    "fps": 30.0,
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "variable_frame_rate_suspected": false,
+    "pix_fmt": "yuv420p",
+    "bit_depth": 8,
+    "hdr": false,
+    "hdr_signal": false,
+    "bt2020_or_hdr": false,
+    "hdr_format": null,
+    "dolby_vision": null,
+    "hdr10_static": null,
+    "color_space": null,
+    "color_primaries": null,
+    "color_transfer": null,
+    "color_range": null,
+    "rotation": 0,
+    "nb_frames": 366,
+    "duration": 12.2,
+    "tagged_duration": null,
+    "start_time": 0.0,
+    "bitrate": 304838
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 1,
+    "channel_layout": "mono",
+    "sample_rate": 48000,
+    "bitrate": 52323,
+    "duration": 12.2,
+    "start_time": 0.0,
+    "tagged_duration": null
+  },
+  "subtitle_streams": 0,
+  "data_streams": 0,
+  "stream_counts": {
+    "video": 1,
+    "audio": 1
+  },
+  "chapters": [],
+  "tags": {},
+  "timecode": {
+    "value": null,
+    "drop_frame": null,
+    "source": null
+  },
+  "subtitle_stream_details": [],
+  "audio_streams": [
+    {
+      "index": 0,
+      "codec": "aac",
+      "channels": 1,
+      "channel_layout": "mono",
+      "sample_rate": 48000,
+      "language": "und",
+      "title": null
+    }
+  ]
+}
+[exit 0]
+
+$ python3 scripts/silence.py /workspace/forks/ffmpeg-skill/demo/sample.mp4 --list
+1 silences, keeping 2 ranges: 9.70s of 12.20s (removing 2.50s)
+{
+  "silences": [
+    [
+      4.126,
+      7.018
+    ]
+  ],
+  "keep": [
+    [
+      0.0,
+      4.333
+    ],
+    [
+      6.833,
+      12.2
+    ]
+  ],
+  "input_duration": 12.2,
+  "kept_duration": 9.7,
+  "removed_seconds": 2.5,
+  "margins": {
+    "lead": 0.2,
+    "tail": 0.2
+  },
+  "silence_kinds": [
+    "digital"
+  ],
+  "silence_breakdown": {
+    "digital": {
+      "count": 1,
+      "seconds": 2.892,
+      "level_db": -90.0
+    },
+    "below_threshold": {
+      "count": 0,
+      "seconds": 0.0,
+      "level_db": -35.0
+    }
+  },
+  "cut_points": [
+    {
+      "source_time": 4.333,
+      "output_time": 4.333,
+      "edge": "out",
+      "rms_dbfs": null
+    },
+    {
+      "source_time": 6.833,
+      "output_time": 4.333,
+      "edge": "in",
+      "rms_dbfs": null
+    }
+  ],
+  "cut_warnings": []
+}
+[exit 0]
+
+$ python3 scripts/silence.py /workspace/forks/ffmpeg-skill/demo/sample.mp4 -o /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4 --overwrite
+1 silences, keeping 2 ranges: 9.70s of 12.20s (removing 2.50s)
+$ /usr/bin/ffmpeg -hide_banner -loglevel error -nostdin -y -protocol_whitelist file -ss 0.000000 -t 5.333333 -reinit_filter 0 -i /workspace/forks/ffmpeg-skill/demo/sample.mp4 -protocol_whitelist file -ss 5.833333 -t 7.366667 -reinit_filter 0 -i /workspace/forks/ffmpeg-skill/demo/sample.mp4 -filter_complex '[0:V:0]trim=start=-0.016667:end=4.316667,setpts=PTS-0.000000/TB[v0];[0:a:0]atrim=start=0.000000:end=4.333333,asetpts=PTS-0.000000/TB,aresample=async=1:first_pts=0[a0];[1:V:0]trim=start=0.983333:end=6.350000,setpts=PTS-1.000000/TB[v1];[1:a:0]atrim=start=1.000000:end=6.366667,asetpts=PTS-1.000000/TB,aresample=async=1:first_pts=0[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]' -map '[v]' -map '[a]' -sn -dn -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -c:a aac -b:a 192k -r 30/1 /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4
+wrote /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4 (9.700s, expected ~9.700s)
+/workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4
+[exit 0]
+
+$ python3 scripts/probe.py /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4
+{
+  "file": "/workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration": 9.7,
+  "start_time": 0.0,
+  "size_bytes": 1000569,
+  "bitrate": 825211,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 640,
+    "height": 360,
+    "display_aspect": "16:9",
+    "sample_aspect_ratio": "1:1",
+    "fps": 30.0,
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "variable_frame_rate_suspected": false,
+    "pix_fmt": "yuv420p",
+    "bit_depth": 8,
+    "hdr": false,
+    "hdr_signal": false,
+    "bt2020_or_hdr": false,
+    "hdr_format": null,
+    "dolby_vision": null,
+    "hdr10_static": null,
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "rotation": 0,
+    "nb_frames": 291,
+    "duration": 9.7,
+    "tagged_duration": null,
+    "start_time": 0.0,
+    "bitrate": 680980
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 1,
+    "channel_layout": "mono",
+    "sample_rate": 48000,
+    "bitrate": 134124,
+    "duration": 9.7,
+    "start_time": 0.0,
+    "tagged_duration": null
+  },
+  "subtitle_streams": 0,
+  "data_streams": 0,
+  "stream_counts": {
+    "video": 1,
+    "audio": 1
+  },
+  "chapters": [],
+  "tags": {},
+  "timecode": {
+    "value": null,
+    "drop_frame": null,
+    "source": null
+  },
+  "subtitle_stream_details": [],
+  "audio_streams": [
+    {
+      "index": 0,
+      "codec": "aac",
+      "channels": 1,
+      "channel_layout": "mono",
+      "sample_rate": 48000,
+      "language": "und",
+      "title": null
+    }
+  ]
+}
+[exit 0]
+
+$ python3 scripts/check.py /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4 --platform youtube
+/workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4 — youtube
+  PASS duration     9.70s  (expected <= 43200s)
+  PASS aspect       16:9  (expected 16:9/9:16/1:1/4:3)
+  WARN resolution   640x360  (expected short side >= 720)  [judgement]  -> upscaling will not add detail; re-export from the master
+  PASS fps          30  (expected <= 60)
+  PASS vfr          constant  (expected constant)
+  PASS video codec  h264  (expected h264/hevc/prores/av1/vp9)
+  PASS colour       bt709/bt709  (expected bt709/bt709 tagged (or HDR))
+  PASS file size    1.0 MB  (expected <= 262144 MB)
+  PASS audio        aac 1ch 48000Hz  (expected present)
+  WARN subtitles    none  (expected >= 1 language-tagged subtitle track)  (subtitles are optional, but they are the cheapest accessibility win a delivery has)  -> caption.py video.mp4 --mode mux --srt subs.srt:en -o video_subs.mkv (streams are copied)
+  FAIL loudness     -20.8 LUFS  (expected -14 ± 2 LUFS)  [judgement]  (the platform will auto-normalise it to its own target anyway, which can pump or duck the mix in ways you did not choose)  -> loudness.py -I -14 for speech or music; leave ambience/near-silence (<= -40 LUFS) alone and say so
+  PASS true peak    -2.1 dBTP  (expected <= -1 dBTP (+0.1 dB tolerance))
+  12 checks, 1 failed, 2 warnings
+error: 1 of 12 youtube checks failed: loudness
+[exit 1]
+
+$ python3 scripts/verify.py /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4 --quick --out /workspace/forks/ffmpeg-skill/demo/out/verify --report /workspace/forks/ffmpeg-skill/demo/verify-report.md --overwrite
+=== /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4
+  PASS  cut copy            1.3s  
+  PASS  cut accurate        1.2s  
+  PASS  fit 9:16            1.3s  
+  PASS  caption             1.6s  
+  PASS  export x            3.8s  
+wrote /workspace/forks/ffmpeg-skill/demo/verify-report.md
+# cutline verification
+
+1 files, 6 steps, 0 failed
+
+## /workspace/forks/ffmpeg-skill/demo/out/sample_tight.mp4
+9.7s, h264 640x360 @ 30.0 yuv420p, audio aac 1ch
+
+| step | result | time | error |
+|---|---|---|---|
+| probe | PASS | 0s |  |
+| cut copy | PASS | 1.3s |  |
+| cut accurate | PASS | 1.2s |  |
+| fit 9:16 | PASS | 1.3s |  |
+| caption | PASS | 1.6s |  |
+| export x | PASS | 3.8s |  |
+| overlay text | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| look sheet | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| color to-sdr | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| hdr preserved | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| probe analyze | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| loudness measure | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| silence list | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+| audio downmix | SKIP | - | --quick runs probe, copy cut, fit, caption and export only |
+
+step outputs kept in /workspace/forks/ffmpeg-skill/demo/out/verify
+[exit 0]
+
+$ cutline mcp   # JSON-RPC over stdio: initialize, tools/list, tools/call probe
+--> requests:
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"demo","version":"0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"probe","arguments":{"inputs":["/workspace/forks/ffmpeg-skill/demo/sample.mp4"],"compact":true}}}
+<-- responses (tools/list shortened to tool names):
+{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}, "prompts": {}}, "serverInfo": {"name": "cutline", "version": "4.40.9"}, "instructions": "Structured arguments: keys are the input_schema property names (argparse dests), positionals are passed by name, output -> -o. Or argv: the raw CLI list (non-canonical; all other keys are then ignored). Media paths must be absolute."}}
+{"id": 2, "tools": ["audio", "caption", "check", "cut", "export", "fit", "graphics", "look", "loudness", "probe", "render", "silence"]}
+{"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "/workspace/forks/ffmpeg-skill/demo/sample.mp4: 12.200s | 640x360 @ 30.0fps h264 yuv420p | audio aac 1ch 48000Hz"}]}}
+[exit 0]
+
+Script done on 2026-12-06 07:16:50-06:00 [COMMAND_EXIT_CODE="0"]

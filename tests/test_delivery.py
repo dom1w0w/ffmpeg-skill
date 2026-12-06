@@ -1761,7 +1761,7 @@ raise SystemExit(export.main())
             # drawn text goes through a private PER-RUN temp directory (1.15: mkdtemp, 0700,
             # removed at exit), so its random name differs between two processes by design and
             # is not part of what "the same destination" means.
-            return [re.sub(r"ffmpeg-skill-text-[^/]+/", "ffmpeg-skill-text/", c)
+            return [re.sub(r"cutline-text-[^/]+/", "cutline-text/", c)
                     for c in doc["commands"] if "ffmpeg" in c or "drawtext" in c]
 
         # the alias is the point here, not compliance: a 3 s crop can miss the fps row on some

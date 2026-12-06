@@ -2348,7 +2348,7 @@ class PictureTests(MediaFixtures):
         # The textfile lives in a private 0700 per-run directory and is removed when the run
         # ends -- assert both, since a world-shared, never-cleaned /tmp directory was the 1.15.0
         # shape. The frame ink below is what proves the characters reached the picture.
-        self.assertTrue(Path(m.group(1)).parent.name.startswith("ffmpeg-skill-text-"),
+        self.assertTrue(Path(m.group(1)).parent.name.startswith("cutline-text-"),
                         "drawn text must go in a private per-run directory: " + m.group(1))
         self.assertFalse(Path(m.group(1)).exists(),
                          "the drawn-text temp file must not outlive the run")
@@ -4955,13 +4955,13 @@ class EmojiTests(unittest.TestCase):
 
     def test_drawn_text_temp_files_are_private_and_never_outlive_the_run(self):
         """1.15.0 wrote every drawn label into a world-shared, predictable, never-cleaned
-        /tmp/ffmpeg-skill-text -- including under --dry-run and on the ASS route, which never
+        /tmp/cutline-text -- including under --dry-run and on the ASS route, which never
         reads them."""
         import glob
         import tempfile as _tf
         out = OUT / "textfile_life.mp4"
         # A temp dir of its own: run_parallel shards this module, and a real drawtext run in the
-        # other shard holds an ffmpeg-skill-text-* directory in the shared one while it works.
+        # other shard holds an cutline-text-* directory in the shared one while it works.
         with _tf.TemporaryDirectory() as tmp:
             env = dict(os.environ, TMPDIR=tmp, TEMP=tmp, TMP=tmp)
             doc = json.loads(script("overlay.py", self.src, "--text", "Label", "-o", out,
@@ -4970,9 +4970,9 @@ class EmojiTests(unittest.TestCase):
             self.assertTrue(m, "the plan must still name the path it would use")
             self.assertFalse(os.path.exists(m.group(1)), "a dry run wrote a file")
             self.assertFalse(os.path.isdir(os.path.dirname(m.group(1))), "a dry run created a directory")
-            self.assertEqual(glob.glob(os.path.join(tmp, "ffmpeg-skill-text-*")), [],
+            self.assertEqual(glob.glob(os.path.join(tmp, "cutline-text-*")), [],
                              "a drawn-text directory was left behind")
-            self.assertFalse(os.path.exists(os.path.join(tmp, "ffmpeg-skill-text")),
+            self.assertFalse(os.path.exists(os.path.join(tmp, "cutline-text")),
                              "the shared world-writable directory must not be created at all")
 
     def test_the_ass_route_writes_no_drawtext_textfile(self):
@@ -4986,7 +4986,7 @@ class EmojiTests(unittest.TestCase):
             env = dict(os.environ, TMPDIR=tmp, TEMP=tmp, TMP=tmp)
             script("graphics.py", self.src, "--template", "title", "--title", "\u0915\u093f\u0924\u093e\u092c",
                    "--start", "0", "--end", "2", "-o", out, env=env)
-            self.assertEqual(glob.glob(os.path.join(tmp, "ffmpeg-skill-text-*")), [],
+            self.assertEqual(glob.glob(os.path.join(tmp, "cutline-text-*")), [],
                              "the ASS route wrote (and kept) a drawtext textfile it never reads")
 
     def test_the_ass_route_keeps_braces_and_backslashes(self):
@@ -5327,7 +5327,7 @@ class ApostropheAndPercentTests(unittest.TestCase):
         m = re.search(r"textfile=(\S+?\.txt)", graph.replace("\\", ""))
         self.assertTrue(m, graph)
         self.assertIn("expansion=none", graph)
-        self.assertTrue(Path(m.group(1)).parent.name.startswith("ffmpeg-skill-text-"),
+        self.assertTrue(Path(m.group(1)).parent.name.startswith("cutline-text-"),
                         "drawn text must go in a private per-run directory: " + m.group(1))
         self.assertFalse(Path(m.group(1)).exists(), "the drawn-text temp file must not outlive the run")
         self.assertEqual(doc["status"], "completed")

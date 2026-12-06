@@ -65,7 +65,7 @@ def main() -> int:
     has_audio = bool(meta.get("audio"))
     output = args.output or default_output(args.input, "stab")
 
-    with tempfile.TemporaryDirectory(prefix="ffmpeg-skill-vidstab-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="cutline-vidstab-") as tmp:
         trf = str(Path(tmp) / "transforms.trf")
         trf_arg = escape_filter_path(trf)
 

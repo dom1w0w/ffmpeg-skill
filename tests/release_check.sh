@@ -42,9 +42,9 @@ mkdir -p "$TMP/home" "$TMP/pkg"
 tar -xzf "$TGZ" -C "$TMP/pkg"
 HOME="$TMP/home" node "$TMP/pkg/package/bin/install.js" >/dev/null
 for d in SKILL.md scripts references mcp package.json; do
-  [ -e "$TMP/home/.claude/skills/ffmpeg-skill/$d" ] || { echo "FAIL: $d not installed"; exit 1; }
+  [ -e "$TMP/home/.claude/skills/cutline/$d" ] || { echo "FAIL: $d not installed"; exit 1; }
 done
-if [ -e "$TMP/home/.claude/skills/ffmpeg-skill/references/process-pitfalls.md" ]; then
+if [ -e "$TMP/home/.claude/skills/cutline/references/process-pitfalls.md" ]; then
   echo "FAIL: references/process-pitfalls.md was installed from the package"
   exit 1
 fi
@@ -53,7 +53,7 @@ echo "   ok"
 echo "== 3. every script answers --help"
 # _common was the one file here with no --help; it is a package directory since the refactor
 # after 1.15.0, which scripts/*.py does not match, so every file this glob finds answers --help.
-for f in "$TMP"/home/.claude/skills/ffmpeg-skill/scripts/*.py; do
+for f in "$TMP"/home/.claude/skills/cutline/scripts/*.py; do
   python3 "$f" --help >/dev/null 2>&1 || { echo "FAIL: $(basename "$f") --help"; exit 1; }
 done
 echo "   ok"
@@ -62,11 +62,11 @@ echo "== 4. MCP server lists tools"
 # Default tools/list is the core 12 (1.18.3). This step checks the full catalogue, which is
 # what step 6 compares to the contract. FFMPEG_SKILL_MCP_FULL=1 is that catalogue; without it
 # --list prints 12 and the >= 15 floor below fails, and step 6's names == contract fails too.
-n="$(FFMPEG_SKILL_MCP_FULL=1 python3 "$TMP/home/.claude/skills/ffmpeg-skill/mcp/server.py" --list | wc -l | tr -d ' ')"
+n="$(FFMPEG_SKILL_MCP_FULL=1 python3 "$TMP/home/.claude/skills/cutline/mcp/server.py" --list | wc -l | tr -d ' ')"
 [ "$n" -ge 15 ] || { echo "FAIL: MCP server lists only $n tools"; exit 1; }
 echo "   ok ($n tools)"
 
-INST="$TMP/home/.claude/skills/ffmpeg-skill"
+INST="$TMP/home/.claude/skills/cutline"
 echo "== 5. contract from the packed and the installed copy"
 node "$TMP/pkg/package/bin/install.js" contract --json --static > "$TMP/contract_pkg.json" || { echo "FAIL: contract --json (packed)"; exit 1; }
 python3 "$INST/scripts/_contract.py" --json --static > "$TMP/contract_inst.json" || { echo "FAIL: contract --json (installed)"; exit 1; }

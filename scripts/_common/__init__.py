@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared helpers for ffmpeg-skill scripts.
+"""Shared helpers for cutline scripts.
 
 Standard library only. Locates ffmpeg/ffprobe on PATH, runs them with clear
 error reporting, and provides a compact media probe used by every script.

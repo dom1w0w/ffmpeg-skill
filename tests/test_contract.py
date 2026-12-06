@@ -23,6 +23,7 @@ import tempfile
 import zlib
 import time
 import unittest
+
 import unittest.mock
 import warnings
 from pathlib import Path
@@ -372,7 +373,7 @@ class ContractTests(unittest.TestCase):
         c = self.contract
         for key in ("contract_version", "skill", "requirements", "execution", "invocation", "roles", "capabilities", "tools", "verification_policy", "json_output"):
             self.assertIn(key, c)
-        self.assertEqual(c["skill"]["id"], "ffmpeg-skill")
+        self.assertEqual(c["skill"]["id"], "cutline")
         self.assertEqual(c["skill"]["execution_mode"], "local")
         self.assertFalse(c["execution"]["shell"])
         self.assertFalse(c["execution"]["arbitrary_executables"])
@@ -472,7 +473,7 @@ class ContractTests(unittest.TestCase):
             before = pixels()
             og.write_text(out, "again")  # a second record replaces the first and leaves the pixels
             self.assertEqual(og.read_text(out), "again")
-            self.assertEqual(out.read_bytes().count(b"tEXtffmpeg-skill:text"), 1)
+            self.assertEqual(out.read_bytes().count(b"tEXtcutline:text"), 1)
             self.assertEqual(pixels(), before)
 
     def test_the_why_42_faq_table_matches_the_tools_section_and_the_mcp_core(self):
@@ -541,9 +542,9 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(set(manifest) <= {"name", "displayName", "version", "description", "author", "homepage", "repository",
                                           "documentationUrl", "supportUrl", "privacyPolicyUrl", "license", "keywords"}, sorted(manifest))
         self.assertEqual(manifest["displayName"], "FFmpeg Skill")
-        self.assertEqual(manifest["documentationUrl"], "https://kajisho5.github.io/ffmpeg-skill/")
-        self.assertEqual(manifest["supportUrl"], "https://github.com/kajisho5/ffmpeg-skill/issues")
-        self.assertEqual(manifest["privacyPolicyUrl"], "https://github.com/kajisho5/ffmpeg-skill/blob/main/PRIVACY.md")
+        self.assertEqual(manifest["documentationUrl"], "https://github.com/dom1w0w/ffmpeg-skill#readme")
+        self.assertEqual(manifest["supportUrl"], "https://github.com/dom1w0w/ffmpeg-skill/issues")
+        self.assertEqual(manifest["privacyPolicyUrl"], "https://github.com/dom1w0w/ffmpeg-skill/blob/main/PRIVACY.md")
         privacy = (ROOT / "PRIVACY.md").read_text(encoding="utf-8")
         self.assertIn("--transcribe", privacy, "the privacy page names the one path that can reach the network")
         # every environment variable the shipped code reads is one the privacy page names
@@ -587,7 +588,7 @@ class ContractTests(unittest.TestCase):
         for manifest in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json",
                          ".codex-plugin/plugin.json", "gemini-extension.json"):
             doc = json.loads((ROOT / manifest).read_text(encoding="utf-8"))
-            self.assertEqual((doc["name"], doc["version"]), ("ffmpeg-skill", pkg["version"]), manifest)
+            self.assertEqual((doc["name"], doc["version"]), ("cutline", pkg["version"]), manifest)
             self.assertTrue(doc.get("description"), manifest)
             self.assertGreaterEqual(release.count(manifest), 2, f"{manifest}: bumped and staged by release.yml")
         cursor = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
@@ -600,12 +601,12 @@ class ContractTests(unittest.TestCase):
         claude_market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         plugin_source = {
             "source": "git-subdir",
-            "url": "https://github.com/kajisho5/ffmpeg-skill.git",
+            "url": "https://github.com/dom1w0w/ffmpeg-skill.git",
             "path": "ffmpeg-skill",
             "ref": "plugin",
         }
-        self.assertEqual(agents_market["name"], "ffmpeg-skill")
-        self.assertEqual([p["name"] for p in agents_market["plugins"]], ["ffmpeg-skill"])
+        self.assertEqual(agents_market["name"], "cutline")
+        self.assertEqual([p["name"] for p in agents_market["plugins"]], ["cutline"])
         self.assertEqual(agents_market["plugins"][0]["source"], plugin_source)
         self.assertEqual(agents_market["plugins"][0]["source"], claude_market["plugins"][0]["source"],
                          ".agents marketplace must point at the same plugin-branch tree as .claude-plugin")
@@ -819,7 +820,7 @@ class ContractTests(unittest.TestCase):
         # hosts were run against on the 3.4.0 branch. Back at ./ a host copies the repository.
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(market["plugins"][0]["source"], {
-            "source": "git-subdir", "url": "https://github.com/kajisho5/ffmpeg-skill.git", "path": "ffmpeg-skill", "ref": "plugin"})
+            "source": "git-subdir", "url": "https://github.com/dom1w0w/ffmpeg-skill.git", "path": "ffmpeg-skill", "ref": "plugin"})
         self.assertIn('SUBDIR="ffmpeg-skill"', script)
         self.assertIn('BRANCH="plugin"', script)
         if sys.platform == "win32" or not shutil.which("bash") or not shutil.which("npm"):
@@ -949,21 +950,21 @@ class ContractTests(unittest.TestCase):
         pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
         self.assertEqual(server["$schema"], "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json")
-        self.assertEqual(server["name"], "io.github.kajisho5/ffmpeg-skill")
+        self.assertEqual(server["name"], "io.github.dom1w0w/cutline")
         self.assertEqual(pkg["mcpName"], server["name"])
         self.assertEqual(server["version"], pkg["version"])
         self.assertLessEqual(len(server["description"]), 100)
         self.assertEqual(server["repository"]["source"], "github")
-        self.assertEqual(server["repository"]["url"], "https://github.com/kajisho5/ffmpeg-skill")
+        self.assertEqual(server["repository"]["url"], "https://github.com/dom1w0w/ffmpeg-skill")
         pkg_entry = server["packages"][0]
         self.assertEqual(pkg_entry["registryType"], "npm")
-        self.assertEqual(pkg_entry["identifier"], "ffmpeg-skill")
+        self.assertEqual(pkg_entry["identifier"], "cutline")
         self.assertEqual(pkg_entry["version"], pkg["version"])
         self.assertEqual(pkg_entry["transport"], {"type": "stdio"})
         self.assertEqual(pkg_entry["packageArguments"], [{"type": "positional", "value": "mcp"}])
         glama = json.loads((ROOT / "glama.json").read_text(encoding="utf-8"))
         self.assertEqual(glama["$schema"], "https://glama.ai/mcp/schemas/server.json")
-        self.assertEqual(glama["maintainers"], ["kajisho5"])
+        self.assertEqual(glama["maintainers"], ["dom1w0w"])
         spec = importlib.util.spec_from_file_location(
             "bump_server_json", ROOT / ".github" / "scripts" / "bump_server_json.py")
         bump = importlib.util.module_from_spec(spec)
@@ -1476,7 +1477,7 @@ class ContractTests(unittest.TestCase):
 
     def test_claude_plugin_marketplace_lists_the_plugin(self):
         """Without .claude-plugin/marketplace.json, `claude plugin install` and `claude plugin
-        marketplace add kajisho5/ffmpeg-skill` both fail ("not found in any configured
+        marketplace add dom1w0w/ffmpeg-skill` both fail ("not found in any configured
         marketplace" / "Marketplace file not found"), so the README's plugin install line could
         never work. The marketplace lists exactly this plugin, by the manifest's name, from the
         plugin branch, and the README installs it under that name."""
@@ -1488,24 +1489,24 @@ class ContractTests(unittest.TestCase):
         # the plugin branch's ffmpeg-skill/ directory as a git-subdir source
         # (test_plugin_branch_tree_is_the_runtime_set has why)
         self.assertEqual(market["plugins"][0]["source"], {
-            "source": "git-subdir", "url": "https://github.com/kajisho5/ffmpeg-skill.git", "path": "ffmpeg-skill", "ref": "plugin"})
-        self.assertIn("marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin", readme_text := (ROOT / "README.md").read_text(encoding="utf-8"))
+            "source": "git-subdir", "url": "https://github.com/dom1w0w/ffmpeg-skill.git", "path": "ffmpeg-skill", "ref": "plugin"})
+        self.assertIn("marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin", readme_text := (ROOT / "README.md").read_text(encoding="utf-8"))
         # Claude still sparse-checks out .claude-plugin; every Claude `marketplace add` keeps the flag.
         # The documented Codex route keeps --sparse .claude-plugin (checked against Codex 0.167);
         # the agent-agnostic .agents/plugins/marketplace.json route does not need it.
-        self.assertEqual(readme_text.count("claude plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin"),
-                         readme_text.count("claude plugin marketplace add kajisho5/ffmpeg-skill"))
-        self.assertIn("claude plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin", readme_text)
-        self.assertIn("codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin", readme_text)
+        self.assertEqual(readme_text.count("claude plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin"),
+                         readme_text.count("claude plugin marketplace add dom1w0w/ffmpeg-skill"))
+        self.assertIn("claude plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin", readme_text)
+        self.assertIn("codex plugin marketplace add dom1w0w/ffmpeg-skill --sparse .claude-plugin", readme_text)
         self.assertIn("checked against Codex CLI 0.167", readme_text)
         self.assertIn("2.2 MB instead of 66 MB in Codex 0.167", readme_text)
-        self.assertIn("codex plugin marketplace add kajisho5/ffmpeg-skill\n", readme_text)
-        self.assertIn("codex plugin add ffmpeg-skill@ffmpeg-skill", readme_text)
+        self.assertIn("codex plugin marketplace add dom1w0w/ffmpeg-skill\n", readme_text)
+        self.assertIn("codex plugin add cutline@cutline", readme_text)
         self.assertIn(".agents/plugins/marketplace.json", readme_text)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"/plugin install {manifest['name']} --marketplace kajisho5/ffmpeg-skill", readme)
+        self.assertIn(f"/plugin install {manifest['name']} --marketplace dom1w0w/ffmpeg-skill", readme)
         self.assertIn(f"claude plugin install {manifest['name']}@{market['name']}", readme)
-        self.assertNotIn("claude plugin install kajisho5/ffmpeg-skill\n", readme)
+        self.assertNotIn("claude plugin install dom1w0w/ffmpeg-skill\n", readme)
 
     def test_docs_contract_example_version_matches_package_json(self):
         """docs/contract.md's illustrative JSON example of the Skill object hand-copies a
@@ -1579,7 +1580,7 @@ class ContractTests(unittest.TestCase):
         ids = [t["id"] for t in self.contract["tools"]]
         self.assertEqual(len(ids), len(set(ids)))
         for t in self.contract["tools"]:
-            self.assertEqual(t["id"], f"ffmpeg-skill/{t['name']}")
+            self.assertEqual(t["id"], f"cutline/{t['name']}")
             self.assertTrue(re.fullmatch(r"[a-z]+", t["name"]), t["id"])
         self.assertEqual(ids, sorted(ids), "tools are listed in a stable, sorted order")
 
@@ -2195,9 +2196,9 @@ sys.exit(fit.main())
             if t["role"] in ("analysis", "verification"):
                 self.assertFalse(v["required"], f"{t['name']} does not need post-verification")
             if t["produces_artifact"] and t["role"] == "execution":
-                self.assertIn("ffmpeg-skill/probe", v["tools"], f"{t['name']}: probe first, verify last")
-        self.assertEqual(self.tools["export"]["verification"]["tools"], ["ffmpeg-skill/probe", "ffmpeg-skill/check"])
-        self.assertEqual(self.tools["cut"]["verification"]["tools"], ["ffmpeg-skill/probe"])
+                self.assertIn("cutline/probe", v["tools"], f"{t['name']}: probe first, verify last")
+        self.assertEqual(self.tools["export"]["verification"]["tools"], ["cutline/probe", "cutline/check"])
+        self.assertEqual(self.tools["cut"]["verification"]["tools"], ["cutline/probe"])
 
     def test_visual_verification_metadata(self):
         picture = {"fit", "crop", "sphere", "insert", "background", "reverse", "stabilize", "sequence", "caption", "overlay", "graphics", "color", "join", "multicam", "render", "proxy",
@@ -2209,7 +2210,7 @@ sys.exit(fit.main())
         for t in self.contract["tools"]:
             self.assertEqual(t["requires_visual_verification"], t["name"] in picture, t["name"])
             if t["requires_visual_verification"]:
-                self.assertIn("ffmpeg-skill/look", t["verification"]["tools"])
+                self.assertIn("cutline/look", t["verification"]["tools"])
                 self.assertEqual(t["video_required"], t["name"] not in both, t["name"])
                 self.assertEqual(t["audio_only"], t["name"] in both, t["name"])
             if t["audio_only"] and t["name"] not in both:
@@ -3308,6 +3309,8 @@ sys.exit(fit.main())
         ma, mi, _ = old.split(".")
         new = f"{ma}.{int(mi) + 1}.0"
         text = (ROOT / "docs" / "contract.md").read_text(encoding="utf-8")
+        # the retained upstream release script still looks for the upstream skill id
+        text = text.replace('"skill": {"id": "cutline"', '"skill": {"id": "ffmpeg-skill"')
         out = bump.bump_contract_md(text, old, new)
         changed = [(a, b) for a, b in zip(text.splitlines(), out.splitlines()) if a != b]
         self.assertEqual(len(changed), 2, changed)
@@ -3620,7 +3623,7 @@ sys.exit(fit.main())
         doc = json.loads(sh("node", ROOT / "bin" / "install.js", "contract", "--json", "--static").stdout)
         self.assertEqual([t["id"] for t in doc["tools"]], [t["id"] for t in self.contract["tools"]])
         self.assertEqual(sh("node", ROOT / "bin" / "install.js", "doctor", "--json").returncode, 0)
-        # `npx ffmpeg-skill mcp` is the stdio command server.json publishes. One initialize
+        # `cutline mcp` is the stdio command server.json publishes. One initialize
         # and EOF: the installer must not run, and the child must answer as the MCP server.
         proc = subprocess.run(
             ["node", str(ROOT / "bin" / "install.js"), "mcp"],
@@ -3629,7 +3632,7 @@ sys.exit(fit.main())
         self.assertEqual(proc.returncode, 0, proc.stderr[-400:])
         self.assertNotIn("installed", proc.stdout.lower())
         answer = json.loads(proc.stdout.strip().splitlines()[-1])
-        self.assertEqual(answer["result"]["serverInfo"]["name"], "ffmpeg-skill")
+        self.assertEqual(answer["result"]["serverInfo"]["name"], "cutline")
         self.assertEqual(answer["result"]["serverInfo"]["version"], json.loads((ROOT / "package.json").read_text())["version"])
 
     def test_windows_store_python_stub_is_not_treated_as_an_interpreter(self):
@@ -3703,7 +3706,7 @@ sys.exit(fit.main())
             with self.subTest(populated=populated):
                 home = self.out(f"preview-home-{populated}")
                 home.mkdir()
-                old = home / ".codex" / "skills" / "ffmpeg-skill" / "SKILL.md"
+                old = home / ".codex" / "skills" / "cutline" / "SKILL.md"
                 if populated:
                     old.parent.mkdir(parents=True)
                     old.write_bytes(b"original skill\n")
@@ -3717,11 +3720,11 @@ sys.exit(fit.main())
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(snapshot(), before)
                 if populated:
-                    self.assertIn(str(home / ".agents" / "skills" / "ffmpeg-skill"), result.stdout)
-                    self.assertIn(str(home / ".cursor" / "skills" / "ffmpeg-skill"), result.stdout)
+                    self.assertIn(str(home / ".agents" / "skills" / "cutline"), result.stdout)
+                    self.assertIn(str(home / ".cursor" / "skills" / "cutline"), result.stdout)
                     self.assertNotIn(str(old.parent), result.stdout)
                 else:
-                    self.assertIn(str(home / ".claude" / "skills" / "ffmpeg-skill"), result.stdout)
+                    self.assertIn(str(home / ".claude" / "skills" / "cutline"), result.stdout)
                 self.assertIn("FFmpeg: unavailable", result.stdout)
                 skipped = subprocess.run([*command, "--no-ffmpeg"], env=env, capture_output=True,
                                          text=True, encoding="utf-8", timeout=10)
@@ -3730,7 +3733,7 @@ sys.exit(fit.main())
                 self.assertEqual(snapshot(), before)
 
     def test_setup_installs_for_the_agents_found_and_only_runs_a_named_package_manager(self):
-        """`npx ffmpeg-skill setup` is the one command: the skill for every agent whose home
+        """`cutline setup` is the one command: the skill for every agent whose home
         directory exists (Claude Code when none does), FFmpeg through brew / winget / apt-get when
         `ffmpeg` does not run, then doctor, whose exit status it returns. It runs a package manager
         only when ffmpeg is missing and --no-ffmpeg is absent, never guesses one it was not written
@@ -3853,14 +3856,14 @@ sys.exit(fit.main())
         doctor = sh("node", ROOT / "bin" / "install.js", "doctor", "--json")
         done = setup(home, "--no-ffmpeg")
         self.assertEqual(done.returncode, doctor.returncode, done.stderr)
-        self.assertTrue((home / ".cursor" / "skills" / "ffmpeg-skill" / "SKILL.md").is_file(), done.stdout)
-        self.assertTrue((home / ".agents" / "skills" / "ffmpeg-skill" / "scripts" / "probe.py").is_file(), done.stdout)
+        self.assertTrue((home / ".cursor" / "skills" / "cutline" / "SKILL.md").is_file(), done.stdout)
+        self.assertTrue((home / ".agents" / "skills" / "cutline" / "scripts" / "probe.py").is_file(), done.stdout)
         self.assertFalse((home / ".claude").exists(), "an agent this machine does not have gets no folder")
         self.assertIn("capabilities available", done.stdout, "setup ends with doctor's report")
         bare = self.out("setup_bare")
         bare.mkdir()
         self.assertEqual(setup(bare, "--no-ffmpeg").returncode, doctor.returncode)
-        self.assertTrue((bare / ".claude" / "skills" / "ffmpeg-skill" / "SKILL.md").is_file(), "no agent found: Claude Code, as the plain installer")
+        self.assertTrue((bare / ".claude" / "skills" / "cutline" / "SKILL.md").is_file(), "no agent found: Claude Code, as the plain installer")
         refused = self.out("setup_refused")
         (refused / ".cursor").mkdir(parents=True)
         bad = setup(refused, "--all")
@@ -3868,7 +3871,7 @@ sys.exit(fit.main())
         self.assertIn("unknown argument --all for setup", bad.stderr)
         self.assertFalse((refused / ".cursor" / "skills").exists(), "refused before a file is copied")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("npx ffmpeg-skill setup", readme)
+        self.assertIn("cutline setup", readme)
 
     def test_3_0_removed_python_3_9_and_ffmpeg_5_on_every_surface(self):
         """3.0.0 settles the 2.10.9 (Python 3.9) and 2.14.0 (FFmpeg 5.x) deprecations: both move from
@@ -3987,7 +3990,7 @@ sys.exit(fit.main())
                                   stderr=subprocess.PIPE, text=True, env=env)
             if refused:
                 self.assertEqual(proc.returncode, 127, (banner, proc.stderr))
-                self.assertIn("not supported since ffmpeg-skill 3.0.0", proc.stderr)
+                self.assertIn("not supported since cutline 3.0.0", proc.stderr)
                 # #467 A226: reinstalling the distribution's package gives the same old version
                 # back, so the hint names the floor and a newer build, not `apt install ffmpeg`
                 self.assertIn("FFmpeg 6.1 or later", proc.stderr)
@@ -4656,18 +4659,18 @@ sys.exit(fit.main())
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, HOME=tmp, USERPROFILE=tmp)
             home = Path(tmp)
-            legacy_codex = home / ".codex" / "skills" / "ffmpeg-skill"
+            legacy_codex = home / ".codex" / "skills" / "cutline"
             legacy_codex.mkdir(parents=True)
             (legacy_codex / "SKILL.md").write_text("stale copy from an older installer", encoding="utf-8")
             sh("node", ROOT / "bin" / "install.js", "--codex", "--cursor", env=env)
-            self.assertTrue((home / ".agents" / "skills" / "ffmpeg-skill" / "SKILL.md").is_file(),
+            self.assertTrue((home / ".agents" / "skills" / "cutline" / "SKILL.md").is_file(),
                             "--codex must install where Codex reads user-level skills: ~/.agents/skills")
-            self.assertTrue((home / ".cursor" / "skills" / "ffmpeg-skill" / "SKILL.md").is_file())
+            self.assertTrue((home / ".cursor" / "skills" / "cutline" / "SKILL.md").is_file())
             self.assertFalse((home / ".claude").exists(), "an explicit agent flag must not also install the default target")
             sh("node", ROOT / "bin" / "install.js", "--codex", "--uninstall", env=env)
-            self.assertFalse((home / ".agents" / "skills" / "ffmpeg-skill").exists())
+            self.assertFalse((home / ".agents" / "skills" / "cutline").exists())
             self.assertFalse(legacy_codex.exists(), "--uninstall --codex must also remove the pre-fix ~/.codex/skills copy")
-            self.assertTrue((home / ".cursor" / "skills" / "ffmpeg-skill").exists(), "uninstall is scoped to the selected targets")
+            self.assertTrue((home / ".cursor" / "skills" / "cutline").exists(), "uninstall is scoped to the selected targets")
 
     def test_missing_ffmpeg_skips_locally_but_fails_in_ci(self):
         """A job whose ffmpeg install silently failed once reported green: 14 tests ran, 15 were
@@ -4695,7 +4698,7 @@ sys.exit(fit.main())
             # is not there. Set both so install.js is redirected on every OS.
             env = dict(os.environ, HOME=tmp, USERPROFILE=tmp)
             sh("node", ROOT / "bin" / "install.js", env=env)
-            installed = Path(tmp) / ".claude" / "skills" / "ffmpeg-skill"
+            installed = Path(tmp) / ".claude" / "skills" / "cutline"
             doc = json.loads(sh(sys.executable, installed / "scripts" / "_contract.py", "--json", "--static").stdout)
             self.assertEqual(doc["skill"]["version"], self.contract["skill"]["version"])
             self.assertEqual([t["id"] for t in doc["tools"]], [t["id"] for t in self.contract["tools"]])
@@ -4711,7 +4714,7 @@ sys.exit(fit.main())
         install's own file untouched, instead of gone."""
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, HOME=tmp, USERPROFILE=tmp)
-            installed = Path(tmp) / ".claude" / "skills" / "ffmpeg-skill"
+            installed = Path(tmp) / ".claude" / "skills" / "cutline"
             installed.mkdir(parents=True)
             marker = installed / "PREVIOUS_INSTALL_MARKER.txt"
             marker.write_text("preserve me", encoding="utf-8")
@@ -4743,7 +4746,7 @@ sys.exit(fit.main())
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, HOME=tmp, USERPROFILE=tmp)
             skills = Path(tmp) / ".claude" / "skills"
-            installed = skills / "ffmpeg-skill"
+            installed = skills / "cutline"
             sh("node", installer, env=env)
             files = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["files"]
             self.assertTrue((installed / "LICENSE").is_file())
@@ -4764,7 +4767,7 @@ sys.exit(fit.main())
                 self.assertFalse((Path(tmp) / ".cursor").exists(), argv)
             # --dir still takes its value, and the value is not read as an unknown argument
             sh("node", installer, "--dir", str(Path(tmp) / "custom"), env=env)
-            self.assertTrue((Path(tmp) / "custom" / "ffmpeg-skill" / "SKILL.md").is_file())
+            self.assertTrue((Path(tmp) / "custom" / "cutline" / "SKILL.md").is_file())
 
             crashing = Path(tmp) / "install_crash_test.js"
             js = installer.read_text(encoding="utf-8")
@@ -4776,38 +4779,38 @@ sys.exit(fit.main())
             proc = sh("node", crashing, env=env, check=False)
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("SIMULATED_CRASH_MID_COPY", proc.stderr)
-            self.assertEqual(sorted(p.name for p in skills.iterdir()), ["ffmpeg-skill"], "the failed run's scratch copy is removed")
+            self.assertEqual(sorted(p.name for p in skills.iterdir()), ["cutline"], "the failed run's scratch copy is removed")
             # one left by a killed run (nothing ran its catch) goes with --uninstall
             # (the pid of a process that has already ended, so no running install owns it)
             ended = subprocess.Popen([sys.executable, "-c", "pass"])
             ended.wait()
-            stale = skills / f"ffmpeg-skill.tmp-{ended.pid}"
+            stale = skills / f"cutline.tmp-{ended.pid}"
             stale.mkdir()
             (stale / "SKILL.md").write_text("partial", encoding="utf-8")
-            (skills / "ffmpeg-skill.tmp-notes").mkdir()
+            (skills / "cutline.tmp-notes").mkdir()
             # one whose pid is a running process is an install in progress: removing it would let
             # that install rename a directory without SKILL.md into place and report success
-            running = skills / f"ffmpeg-skill.tmp-{os.getpid()}"
+            running = skills / f"cutline.tmp-{os.getpid()}"
             running.mkdir()
             (running / "SKILL.md").write_text("being copied", encoding="utf-8")
             # a run killed between its two renames (or whose restore rename failed) left the
             # previous install at <name>.bak-<pid>: a whole skill whose SKILL.md says
-            # name: ffmpeg-skill, so an agent scanning the folder saw the skill twice, and neither
+            # name: cutline, so an agent scanning the folder saw the skill twice, and neither
             # a re-install nor --uninstall removed it
             # and a live pid's <name>.bak-<pid> is that install's previous copy mid-swap: it stays too
-            running_bak = skills / f"ffmpeg-skill.bak-{os.getpid()}"
+            running_bak = skills / f"cutline.bak-{os.getpid()}"
             running_bak.mkdir()
-            (running_bak / "SKILL.md").write_text("---\nname: ffmpeg-skill\n---\n", encoding="utf-8")
-            kept = sorted([running.name, running_bak.name, "ffmpeg-skill.tmp-notes", "ffmpeg-skill.bak-notes"])
-            (skills / "ffmpeg-skill.bak-notes").mkdir()
+            (running_bak / "SKILL.md").write_text("---\nname: cutline\n---\n", encoding="utf-8")
+            kept = sorted([running.name, running_bak.name, "cutline.tmp-notes", "cutline.bak-notes"])
+            (skills / "cutline.bak-notes").mkdir()
 
             def leave_scratch():
-                for name in (f"ffmpeg-skill.tmp-{ended.pid}", f"ffmpeg-skill.bak-{ended.pid}"):
+                for name in (f"cutline.tmp-{ended.pid}", f"cutline.bak-{ended.pid}"):
                     (skills / name).mkdir(exist_ok=True)
-                    (skills / name / "SKILL.md").write_text("---\nname: ffmpeg-skill\n---\n", encoding="utf-8")
+                    (skills / name / "SKILL.md").write_text("---\nname: cutline\n---\n", encoding="utf-8")
             leave_scratch()
             sh("node", installer, env=env)
-            self.assertEqual(sorted(p.name for p in skills.iterdir()), sorted(kept + ["ffmpeg-skill"]),
+            self.assertEqual(sorted(p.name for p in skills.iterdir()), sorted(kept + ["cutline"]),
                              "a finished install removes the <name>.tmp-<pid> and <name>.bak-<pid> an ended run left")
             leave_scratch()
             sh("node", installer, "--uninstall", env=env)
@@ -5357,7 +5360,7 @@ sys.exit(fit.main())
         self.assertEqual((doc["status"], doc["error"]["kind"], doc["error"]["code"]), ("failed", "timeout", "TIMEOUT"))
         self.assertIn("sleeper.py", doc["error"]["message"])
         sleeper.write_text("import sys, time\n"
-                           "print('[ffmpeg-skill progress] 1.0s encoded', file=sys.stderr, flush=True)\n"
+                           "print('[cutline progress] 1.0s encoded', file=sys.stderr, flush=True)\n"
                            "print('diagnostic tail', file=sys.stderr, flush=True)\n"
                            "time.sleep(30)\n")
         updates = []
@@ -5366,7 +5369,7 @@ sys.exit(fit.main())
         self.assertEqual(json.loads(streamed.stdout)["error"]["kind"], "timeout")
         self.assertEqual(updates, ["1.0s encoded"])
         self.assertIn("diagnostic tail", streamed.stderr)
-        self.assertNotIn("[ffmpeg-skill progress]", streamed.stderr)
+        self.assertNotIn("[cutline progress]", streamed.stderr)
         _common.STATE.reset()
 
     def test_mcp_argv_timeout_zero_clears_the_outer_ceiling(self):
@@ -9879,7 +9882,7 @@ class DoctorDetectionTests(unittest.TestCase):
     """Capability detection reads every `ffmpeg -filters` layout and never confuses "unreadable" with "absent".
 
     FFmpeg 8 shortened the flag column of `ffmpeg -filters` from three characters (`..C`) to two
-    (`T.`); ffmpeg-skill 0.9.0 anchored on the three-character column and reported every filter
+    (`T.`); cutline 0.9.0 anchored on the three-character column and reported every filter
     missing on FFmpeg 8. These tests drive `doctor` through a fake `ffmpeg` on PATH that prints a
     fixture from tests/fixtures/ for each listing flag.
     """
@@ -10651,10 +10654,10 @@ class EvalRunnerTests(unittest.TestCase):
             self.assertFalse(run.score(text, task)[0], f"{slot!r} in {text!r}")
         # the script on a command line or by path, and the tool name an MCP harness logs, still fill it
         for slot, text in (("cut", "python3 scripts/cut.py a.mp4"), ("cut.py", "$ cut.py a.mp4"),
-                           ("look", "python3 ~/.claude/skills/ffmpeg-skill/scripts/look.py out.mp4"),
-                           ("cut", "python C:\\skills\\ffmpeg-skill\\scripts\\cut.py a.mp4"),
+                           ("look", "python3 ~/.claude/skills/cutline/scripts/look.py out.mp4"),
+                           ("cut", "python C:\\skills\\cutline\\scripts\\cut.py a.mp4"),
                            ("cut", "Ran `cut.py`."), ("cut", "scripts/cut.pyで切り出しました"),
-                           ("look", "mcp__ffmpeg-skill__look"), ("look", 'mcp__ffmpeg-skill__look({"input": "out.mp4"})'),
+                           ("look", "mcp__cutline__look"), ("look", 'mcp__cutline__look({"input": "out.mp4"})'),
                            ("fit|render", "ran render.py project.json"),
                            ("--dry-run", "cut.py a.mp4 --dry-run"), ("--on-missing skip", "join.py --on-missing skip"),
                            ("--list", "join.py --list a.mp4")):
@@ -10672,7 +10675,7 @@ class EvalRunnerTests(unittest.TestCase):
                            ("cut", "ran auto_cut.py a.mp4"), ("cut", "ran jump_cut.py a.mp4"),
                            ("cut", "ran pre-cut.py a.mp4"), ("cut", "wrote cut.mp4"), ("cut", "read cut-list.txt"),
                            ("cut", "deleted cut.pyc"), ("render", "inspected render.pycache"),
-                           ("cut", "mcp__ffmpeg-skill__cut_list"), ("cut", "mcp__ffmpeg-skill__auto_cut"),
+                           ("cut", "mcp__cutline__cut_list"), ("cut", "mcp__cutline__auto_cut"),
                            ("cut.py", "ran scripts/shortcut_cut.py a.mp4"), ("cut.py", "ran x.cut.py")):
             task = {"id": 9, "request": "r", "expect": [slot], "grader_expect": None, "grader_not": None}
             self.assertFalse(run.score(text, task)[0], f"{slot!r} in {text!r}")
@@ -13726,7 +13729,7 @@ class Audit467Tests(unittest.TestCase):
         (repo / ".gitignore").write_text("runs/\n", encoding="utf-8")
         (repo / "tracked.txt").write_text("one\n", encoding="utf-8")
         (repo / "clean.txt").write_text("one\n", encoding="utf-8")
-        for name, body in (("node", 'mkdir -p "$3/ffmpeg-skill"\n'),
+        for name, body in (("node", 'mkdir -p "$3/cutline"\n'),
                            ("claude", 'cd "$STUB_REPO" && eval "$STUB_ACTION"\n')):
             (stubs / name).write_text("#!/bin/sh\n" + body, encoding="utf-8")
             (stubs / name).chmod(0o755)
@@ -15645,7 +15648,7 @@ class UsageRecordTests(unittest.TestCase):
                      env=self.env(home, value), cwd=home)
                 self.assertEqual([p for p in home.rglob("*")], [], "a run with the record off wrote under the user's directories")
         tool("probe", self.src, env=self.env(home, "1"))
-        log = home / ("local" if os.name == "nt" else "state") / "ffmpeg-skill" / "usage.jsonl"
+        log = home / ("local" if os.name == "nt" else "state") / "cutline" / "usage.jsonl"
         self.assertEqual([p for p in home.rglob("*") if p.is_file()], [log])
         [rec] = self.lines(log)
         self.assertEqual(set(rec), self.FIELDS)

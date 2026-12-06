@@ -1,6 +1,6 @@
-# ffmpeg-skill execution contract
+# cutline execution contract
 
-`ffmpeg-skill contract --json` (or `python3 scripts/_contract.py --json`) prints a
+`cutline contract --json` (or `python3 scripts/_contract.py --json`) prints a
 machine-readable description of this skill: which tools exist, what each one needs,
 takes and writes, how its result is verified, and what an agent may assume about
 dry-run, input preservation and repeatability. It is the interface a planning agent
@@ -30,7 +30,7 @@ The contract is derived from the code that runs, not maintained beside it:
 
 A release that adds a tool or a flag keeps `contract_version`; a breaking change to the
 ToolSpec shape bumps it. Consumers pin on `contract_version` and read `skill.version`
-for provenance. Consumers should also pin `ffmpeg-skill` itself by npm version or git
+for provenance. Consumers should also pin `cutline` itself by npm version or git
 tag, not by tracking `main` — see README, "Development", "Releasing".
 
 The prose tool count in this file, README, `SKILL.md` and `package.json`'s description is
@@ -63,7 +63,7 @@ become beta before 5.0.
 
 | Surface | Promise |
 |---|---|
-| Tool ids (`ffmpeg-skill/<name>`) and script names | never removed or renamed |
+| Tool ids (`cutline/<name>`) and script names | never removed or renamed |
 | CLI arguments (`argparse` dests, flags, positionals) | never removed, renamed, or made newly required; new optional arguments may be added |
 | `--json` output keys, and the keys of `contract --json` / `doctor --json` | never removed or given a different type; new keys may be added |
 | Exit codes (0 success, 1 failure incl. ffmpeg failures, 2 unknown/undecidable in `doctor`, 124 timeout, 127 missing tool, 128+signal interrupted) | unchanged |
@@ -195,7 +195,7 @@ removes a tool, a flag or an output key.
   "deprecated": [],
   "removed": [{"what": "...", "since": "1.10.0", "replacement": "...", "removed_in": "2.0.0", "where": "cli | json | mcp | behaviour"},
               {"what": "running on FFmpeg 5.x (the requirements.ffmpeg floor)", "since": "2.14.0", "replacement": "FFmpeg 6.1 or later; ...", "removed_in": "3.0.0", "where": "behaviour"}],
-  "skill": {"id": "ffmpeg-skill", "version": "4.40.9", "execution_mode": "local", "kind": "execution",
+  "skill": {"id": "cutline", "version": "4.40.9", "execution_mode": "local", "kind": "execution",
             "entrypoints": {"cli": "...", "mcp": "...", "contract": "...", "doctor": "..."},
             "not_provided": ["AI reasoning", "decisions", "production plans", "project IR", "approvals", "network access", "transcription engine"]},
   "requirements": {"python": ">=3.10 (standard library only)", "ffmpeg": ">=6.1", "ffprobe": ">=6.1"},
@@ -207,18 +207,18 @@ removes a tool, a flag or an output key.
 }
 ```
 
-ffmpeg-skill is an execution skill. It measures, transforms and verifies media with
+cutline is an execution skill. It measures, transforms and verifies media with
 local FFmpeg. It does not reason, plan, decide, or hold a project model; those belong
 to the agent that calls it.
 
 ## ToolSpec
 
 One entry per tool under `tools`, sorted by id. Tool ids are stable:
-`ffmpeg-skill/<script name>` (`ffmpeg-skill/cut`, `ffmpeg-skill/loudness`, …).
+`cutline/<script name>` (`cutline/cut`, `cutline/loudness`, …).
 
 | Field | Meaning |
 |---|---|
-| `id`, `name`, `version`, `executable` | `ffmpeg-skill/cut`, `cut`, skill version, `scripts/cut.py` |
+| `id`, `name`, `version`, `executable` | `cutline/cut`, `cut`, skill version, `scripts/cut.py` |
 | `examples[]` | `{prompts[], command}` (1.21.0): SKILL.md's own "User says" / "Do" table rows for this tool (for a tool that table does not name, `references/requests.md`'s, #687), machine-readable — `prompts` is the row's phrasing(s), `command` the row's `Do` text with the markdown backticks stripped. Every tool has at least one; parsed from SKILL.md at read time, so it never drifts from the table a person reads |
 | `role` | `analysis`, `analysis_and_execution`, `execution` or `verification` (see below) |
 | `capabilities.required` | ffmpeg components the tool always needs |
@@ -233,7 +233,7 @@ One entry per tool under `tools`, sorted by id. Tool ids are stable:
 | `stability` | `stable` (the 12 core tools) or `beta` (the other 29); since 4.0.0, see "Stability guarantee (4.x)" |
 | `produces_artifact` | writes a file (media, PNG, HTML, EDL) |
 | `verification` | `{required, tools}`: which tools to run on the output afterwards |
-| `requires_visual_verification` | the picture changed; run `ffmpeg-skill/look` and inspect the PNG |
+| `requires_visual_verification` | the picture changed; run `cutline/look` and inspect the PNG |
 | `unverified_properties` | 2.18: the output properties this tool does not measure, the same list its results carry as `unverified` (empty when the tool names none) |
 | `reencodes_video`, `reencodes_audio` | `"always"` / `"never"` / `"conditional"`, meaning *when that stream is present in the input* — not whether the tool touches the file at all. `"conditional"` tools (`cut`, `export`, `render`, `batch`, `verify`, `caption`, `color`, `join`) carry a `reencode_note` explaining what it depends on — for `caption`, `--mode burn` (default) always re-encodes both streams, `--mode mux` copies both untouched; for `color`, `--strip-dovi` and `--retag` are a stream copy of both (retag only re-encodes if the copy attempt fails or ffprobe still reads the old tags on the copy), while `--to-sdr` / `--lut` / `--correct` always re-encode both; for `join`, `--copy --transition none` copies both, every other join re-encodes both. Several visual tools (`fit`, `overlay`, `graphics`, `multicam`, `silence`) are `"always"` on audio too: this codebase never mixes `-c:v` re-encode with `-c:a copy` in one call, so a caller cannot assume the original audio codec survives just because only the picture changed |
 | `audio_only` | accepts an audio-only input (WAV, MP3, M4A, FLAC, OGG, Opus, MKA) |
@@ -538,25 +538,25 @@ on one machine and GPU bytes on another; `encoder` in the result says which.
 `provides` lists these 41 tools and the `crop` alias by a cross-repository Capability id, for
 `kajisho5/AI-video-production-OS`'s `CapabilityContract.provides`
 (`docs/SPEC.md` there), matching the ids already assigned to this Skill in
-that project's own `docs/CAPABILITY_MATRIX.md` section 9 ("ffmpeg-skill's
+that project's own `docs/CAPABILITY_MATRIX.md` section 9 ("cutline's
 21 raw tools ... are Capabilities in their own right, independent of the
-higher-level Skills that delegate to them"): `[{"id": "ffmpeg-skill.<tool>",
-"lifecycle": "EXPERIMENTAL", "tool_id": "ffmpeg-skill/<tool>"}, ...]`, one
+higher-level Skills that delegate to them"): `[{"id": "cutline.<tool>",
+"lifecycle": "EXPERIMENTAL", "tool_id": "cutline/<tool>"}, ...]`, one
 entry per tool, sorted by id. The Capability id uses a dot
-(`ffmpeg-skill.cut`) - the `<domain>.<verb>` shape every other Skill's
+(`cutline.cut`) - the `<domain>.<verb>` shape every other Skill's
 Capability ids use elsewhere in that project (`video.trim`, `audio.gain`,
-...), with `ffmpeg-skill` as the domain - while `tool_id` carries this
-contract's own slash-shaped `id` (`ffmpeg-skill/cut`) unchanged. It is
+...), with `cutline` as the domain - while `tool_id` carries this
+contract's own slash-shaped `id` (`cutline/cut`) unchanged. It is
 purely additive: derived from `public_tools()`, saying nothing `tools[]`
 doesn't already say, only indexed by Capability id instead of tool name.
 
 ## `capability_map`
 
 `provides` re-indexes each tool by an id shaped like the tool name
-(`ffmpeg-skill.cut`); it doesn't tell a caller that "I need to trim a
+(`cutline.cut`); it doesn't tell a caller that "I need to trim a
 video" resolves to `cut`. `capability_map` is the small, hand-authored
 table that closes that gap: `[{"capability": "<domain>.<verb>", "tool_id":
-"ffmpeg-skill/<tool>", "params": {...}}, ...]`. A planner that only knows
+"cutline/<tool>", "params": {...}}, ...]`. A planner that only knows
 an abstract goal (`video.trim`, `audio.loudness`, `subtitle.burn`,
 `media.stream.inspect`, `media.frames.extract`, `media.proxy`) looks it up here to find
 the tool, then builds and runs that tool's own call from its
@@ -719,7 +719,7 @@ bare `--font <family>`, on that machine). The filter parser recognises the FFmpe
 acompressor A->A`) by the io-spec token, so the flag width does not matter; fixtures for
 both live in `tests/fixtures/`.
 
-`ffmpeg-skill doctor` exits 0 when every required capability is available, 1 when one is
+`cutline doctor` exits 0 when every required capability is available, 1 when one is
 missing or the Python/FFmpeg is below the floor (`unsupported`, 3.0.0), 2 when none of those
 holds but a required capability is unknown. `ok` is true only for 0. The
 keys of 0.9.0 (`available`, `missing`, `missing_optional`, `ok`) are unchanged.
@@ -1462,7 +1462,7 @@ says `{path, written}` either way.
 
 **Usage record (#689).** A separate, local, opt-in record of how the tools are used
 (`execution.usage_record`). `FFMPEG_SKILL_USAGE_LOG` unset, empty or `0` (the default) writes
-nothing anywhere; `1` appends to `ffmpeg-skill/usage.jsonl` under `$XDG_STATE_HOME` (default
+nothing anywhere; `1` appends to `cutline/usage.jsonl` under `$XDG_STATE_HOME` (default
 `~/.local/state`; `%LOCALAPPDATA%` on Windows); an absolute path appends to that file. Every run of
 every tool appends one JSON line at exit, dry runs, refusals and argument errors included, with
 exactly `{tool, version, status, kind, reason, flags, seconds, ffmpeg_major}`: `status` is
@@ -1513,7 +1513,7 @@ at most twice a second. Dry runs and calls without a token have no updates.
 | ToolSpec.input_schema | MCP inputSchema |
 |---|---|
 | `properties.<dest>.type / enum / default / description / items` | copied as is |
-| `properties.<dest>.cli`, `.common` | dropped (ffmpeg-skill-only keys) |
+| `properties.<dest>.cli`, `.common` | dropped (cutline-only keys) |
 | `positional` | same properties, passed by name; description gets a `(positional N)` prefix |
 | `required` | `required` of the structured branch |
 | `mutually_exclusive` groups | `allOf: [{not: {required: [a, b]}} …]` for every pair |
@@ -1558,7 +1558,7 @@ By default `tools/list` returns only the core dozen in `_contract.MCP_CORE_TOOLS
 directly -- the set is the tools eval iterations 17-20's ground-truth `expect` lists actually name
 most often across the corpus in `evals/agent_prompts*.json`. Every tool -- including the other 29
 and the `crop` alias -- is still callable by name through `tools/call` regardless of what `tools/list` advertised; the
-contract (`ffmpeg-skill contract --json`) still describes all 41 and the alias unconditionally. Set
+contract (`cutline contract --json`) still describes all 41 and the alias unconditionally. Set
 `FFMPEG_SKILL_MCP_FULL=1` (anything but "" or `0`) in the server's environment to make `tools/list`
 return all 41 (every tool but an alias), as every version before 1.18.3 returned every tool.
 
@@ -1592,7 +1592,7 @@ command line a prompt names is one `tools/call` (or the CLI) can already run.
 
 A planning agent (for example video-production-agent's SkillRegistry) can:
 
-1. run `ffmpeg-skill contract --json` once and register the skill by `skill.id` and the
+1. run `cutline contract --json` once and register the skill by `skill.id` and the
    tools by `id`;
 2. resolve `capabilities.required` against `capabilities.available` before planning;
 3. pick a tool by `role`, `inputs`/`outputs`, `video_required` and `audio_only`;
@@ -1602,16 +1602,16 @@ A planning agent (for example video-production-agent's SkillRegistry) can:
    per tool, not per call: an audio-only `join` and `render --template podcast` write no
    picture, and `look` is skipped for them (`Look: not needed`).
 
-The measurement documents (`probe`, `check`, `scenes`, `sync`) are ffmpeg-skill's own
+The measurement documents (`probe`, `check`, `scenes`, `sync`) are cutline's own
 shapes, not another system's Observation model; convert them in the agent's adapter.
-ffmpeg-skill contains no agent-specific code.
+cutline contains no agent-specific code.
 
 ## Where things live
 
 - `scripts/_platforms.py`: the delivery table (destinations, specs, safe zones) read by check/export/render/caption/graphics/look
 - `templates/*.json`: the shipped delivery templates `render.py --template NAME` fills
 - `scripts/_contract.py`: the generator (`--json`, `--static`, `doctor`)
-- `bin/install.js`: `ffmpeg-skill contract` and `ffmpeg-skill doctor`
+- `bin/install.js`: `cutline contract` and `cutline doctor`
 - `tests/test_contract.py`: schema, consistency (scripts = MCP = installer), MCP inputSchema derived from the contract (equality, determinism, drift, round trips), dry-run, JSON shapes, verification policy, real-media run
 - `evals/contract/`: questions an agent must answer from the contract alone, with the expected answers checked against the live contract
 - `tests/release_check.sh`: runs the contract from the packed and installed copies before a release

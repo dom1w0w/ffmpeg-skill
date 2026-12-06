@@ -1,7 +1,8 @@
 {
-  "name": "ffmpeg-skill",
+  "name": "cutline",
   "version": "4.40.9",
-  "mcpName": "io.github.kajisho5/ffmpeg-skill",
+  "private": true,
+  "mcpName": "io.github.dom1w0w/cutline",
   "description": "Agent Skill that gives coding agents (Claude Code, Cursor, Codex) a local video editor: 41 FFmpeg tools with a machine-readable contract, contract-derived MCP server, FFmpeg capability detection, probe-first / verify-last workflow. Cut, join, silence removal, fit, captions and karaoke, overlays, motion graphics, HDR to SDR, LUTs, audio clean-up and typed dynamics, sync with drift correction, multicam, loudness, delivery checks, project rendering, batch. No API keys, no cloud, no dependencies.",
   "keywords": [
     "ffmpeg",
@@ -26,15 +27,15 @@
     "skill"
   ],
   "license": "MIT",
-  "author": "kajisho5",
+  "author": "kajisho5 (original author); 7EightMade rebrand by dom1w0w",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kajisho5/ffmpeg-skill.git"
+    "url": "git+https://github.com/dom1w0w/ffmpeg-skill.git"
   },
-  "homepage": "https://github.com/kajisho5/ffmpeg-skill#readme",
-  "bugs": "https://github.com/kajisho5/ffmpeg-skill/issues",
+  "homepage": "https://github.com/dom1w0w/ffmpeg-skill#readme",
+  "bugs": "https://github.com/dom1w0w/ffmpeg-skill/issues",
   "bin": {
-    "ffmpeg-skill": "bin/install.js"
+    "cutline": "bin/install.js"
   },
   "files": [
     "bin/",

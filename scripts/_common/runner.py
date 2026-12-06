@@ -1,4 +1,4 @@
-"""Process execution for ffmpeg-skill: locating the tools, running them under a wall-clock
+"""Process execution for cutline: locating the tools, running them under a wall-clock
 ceiling, signal handling, output locking and staging, and the drawtext text-file spool.
 
 Nothing here decides *what* to encode -- that is decision.py -- and nothing here formats a result
@@ -81,7 +81,7 @@ def _stage_command(cmd: List[str], ctx: "Context") -> List[str]:
         elif spec.get(flag[1:]):
             cmd[-1:-1] = [flag, spec[flag[1:]]]
     return cmd
-_PROGRESS_PREFIX = "[ffmpeg-skill progress] "
+_PROGRESS_PREFIX = "[cutline progress] "
 
 # For an FFmpeg that is on PATH but older than MIN_FFMPEG (#467 A226): reinstalling the
 # distribution's package gives the same old version back (Ubuntu 22.04's is 4.4, Debian 12's 5.1),
@@ -376,7 +376,7 @@ def require_tool(name: str) -> str:
             hint = UPGRADE_HINTS.get(system, "  See https://ffmpeg.org/download.html")
             floor = f"{MIN_FFMPEG[0]}.{MIN_FFMPEG[1]}"
             refuse("missing_tool", "ffmpeg_unsupported",
-                   f"FFmpeg {found[0]}.{found[1]} (read from ffprobe -version) is not supported since ffmpeg-skill 3.0.0 (5.x was deprecated in "
+                   f"FFmpeg {found[0]}.{found[1]} (read from ffprobe -version) is not supported since cutline 3.0.0 (5.x was deprecated in "
                    f"2.14.0): a newer build is needed, FFmpeg {floor} or later. On {system}:\n{hint}",
                    code=127, version=f"{found[0]}.{found[1]}", required=floor)
         _report_untested_build(found)
@@ -2059,7 +2059,7 @@ class _OutputLock:
             msg = (f"another run is writing {name!r} right now (lock {self.path}"
                    + (f", pid {holder['pid']}" if holder.get("pid") else "") + "); wait for it or choose a different --output/-o path")
             hint = ("wait for that run, or choose another -o path; if pid "
-                    f"{holder.get('pid')} is not an ffmpeg-skill run, delete {self.path}")
+                    f"{holder.get('pid')} is not an cutline run, delete {self.path}")
         details = dict(lock=self.path, output=os.path.abspath(self.output), **{k: v for k, v in holder.items() if k != "stale"})
         if self.on_locked:
             self.on_locked(msg, hint, details)
@@ -3087,7 +3087,7 @@ def long_filters_in_files(cmd: Sequence[str]) -> "Any":
         if _is_ffmpeg(out):
             for i in range(1, len(out) - 1):
                 if _FILTER_OPTION_RE.match(out[i]) and len(out[i + 1]) > LONG_FILTER_CHARS:
-                    fd, path = tempfile.mkstemp(prefix="ffmpeg-skill-graph-", suffix=".txt")
+                    fd, path = tempfile.mkstemp(prefix="cutline-graph-", suffix=".txt")
                     made.append(path)
                     with os.fdopen(fd, "w", encoding="utf-8") as fh:
                         fh.write(out[i + 1])
@@ -4002,7 +4002,7 @@ def _drawtext_tmpdir(create: bool = True) -> str:
     """The private, per-run directory drawn-text files live in.
 
     tempfile.mkdtemp() creates it 0700 under a name nobody can guess, which is the whole point:
-    the 1.15.0 shape (a fixed, world-writable `/tmp/ffmpeg-skill-text` entered with
+    the 1.15.0 shape (a fixed, world-writable `/tmp/cutline-text` entered with
     makedirs(exist_ok=True) and content-addressed filenames) let any other user on the machine
     pre-create the directory or plant a symlink at a predictable name, and handed the second
     user of a shared box a PermissionError out of filter construction instead of a `kind: input`
@@ -4014,9 +4014,9 @@ def _drawtext_tmpdir(create: bool = True) -> str:
         return _DRAWTEXT_TMPDIR
     if not create:
         # --dry-run names the path it WOULD use and creates nothing (a dry run writes nothing).
-        return os.path.join(tempfile.gettempdir(), "ffmpeg-skill-text-%d" % os.getpid())
+        return os.path.join(tempfile.gettempdir(), "cutline-text-%d" % os.getpid())
     import atexit
-    _DRAWTEXT_TMPDIR = tempfile.mkdtemp(prefix="ffmpeg-skill-text-")
+    _DRAWTEXT_TMPDIR = tempfile.mkdtemp(prefix="cutline-text-")
     atexit.register(shutil.rmtree, _DRAWTEXT_TMPDIR, True)
     return _DRAWTEXT_TMPDIR
 

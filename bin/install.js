@@ -1,27 +1,27 @@
 #!/usr/bin/env node
 /**
- * ffmpeg-skill installer.
+ * cutline installer.
  *
  * Copies the skill (SKILL.md, scripts/, templates/, mcp/, the shipped references and
  * docs/contract.md, package.json, LICENSE) into the skills directory of one or more
- * coding agents. Default target is Claude Code (~/.claude/skills/ffmpeg-skill).
+ * coding agents. Default target is Claude Code (~/.claude/skills/cutline).
  *
- *   npx ffmpeg-skill                 # Claude Code
- *   npx ffmpeg-skill --cursor        # Cursor  (~/.cursor/skills/ffmpeg-skill)
- *   npx ffmpeg-skill --codex         # Codex   (~/.agents/skills/ffmpeg-skill)
- *   npx ffmpeg-skill --all           # all of the above
- *   npx ffmpeg-skill --dir ./skills  # custom parent directory
- *   npx ffmpeg-skill --project       # ./.claude/skills/ffmpeg-skill in the current project
- *   npx ffmpeg-skill --uninstall     # remove from the selected targets
- *   npx ffmpeg-skill contract --json # machine-readable execution contract (see docs/contract.md)
- *   npx ffmpeg-skill doctor [--json] # which required ffmpeg capabilities this machine has
- *   npx ffmpeg-skill mcp              # stdio MCP server (python3 mcp/server.py); registry clients pass `mcp`
- *   npx ffmpeg-skill review PROJECT.json [--result RUN.json]  # a review page for a render project (standalone use)
- *   npx ffmpeg-skill setup           # everything in one command: the skill for every agent found on this
+ *   cutline                 # Claude Code
+ *   cutline --cursor        # Cursor  (~/.cursor/skills/cutline)
+ *   cutline --codex         # Codex   (~/.agents/skills/cutline)
+ *   cutline --all           # all of the above
+ *   cutline --dir ./skills  # custom parent directory
+ *   cutline --project       # ./.claude/skills/cutline in the current project
+ *   cutline --uninstall     # remove from the selected targets
+ *   cutline contract --json # machine-readable execution contract (see docs/contract.md)
+ *   cutline doctor [--json] # which required ffmpeg capabilities this machine has
+ *   cutline mcp              # stdio MCP server (python3 mcp/server.py); registry clients pass `mcp`
+ *   cutline review PROJECT.json [--result RUN.json]  # a review page for a render project (standalone use)
+ *   cutline setup           # everything in one command: the skill for every agent found on this
  *                                    # machine, FFmpeg through the system package manager when it is
  *                                    # missing (--no-ffmpeg: never run a package manager), then doctor
  *
- * Already installed? re-run `npx ffmpeg-skill` to refresh ~/.claude/skills/ffmpeg-skill
+ * Already installed? re-run `cutline` to refresh ~/.claude/skills/cutline
  * Copies are not updated automatically.
  */
 'use strict';
@@ -31,7 +31,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const SKILL_NAME = 'ffmpeg-skill';
+const SKILL_NAME = 'cutline';
 const ROOT = path.resolve(__dirname, '..');
 const PAYLOAD = ['SKILL.md', 'scripts', 'templates', 'references', 'docs', 'mcp', 'package.json', 'LICENSE'];
 
@@ -92,11 +92,11 @@ const PYTHON_PROBE = ['-c', "import sys; sys.stdout.write('%d.%d' % sys.version_
 
 // 3.0.0 removed FFmpeg 5.x (deprecated in 2.14.0). The same line as scripts/_contract.py's
 // FFMPEG_UNSUPPORTED (a test keeps them equal); every tool refuses such a build at run time.
-const FFMPEG_UNSUPPORTED = 'error: FFmpeg {v} is not supported since ffmpeg-skill 3.0.0 (5.x was deprecated in 2.14.0): use FFmpeg 6.1+.';
+const FFMPEG_UNSUPPORTED = 'error: FFmpeg {v} is not supported since cutline 3.0.0 (5.x was deprecated in 2.14.0): use FFmpeg 6.1+.';
 
 // 4.38.0 deprecates Python 3.10; 5.0.0 removes it (#838). The same line as scripts/_contract.py's
 // PYTHON_DEPRECATED (a test keeps them equal), printed after an install that found a 3.10.
-const PYTHON_DEPRECATED = 'warning: Python {v} is deprecated since ffmpeg-skill 4.38.0 and 5.0.0 removes it (upstream CPython support for 3.10 ended in October 2026): use Python 3.11+.';
+const PYTHON_DEPRECATED = 'warning: Python {v} is deprecated since cutline 4.38.0 and 5.0.0 removes it (upstream CPython support for 3.10 ended in October 2026): use Python 3.11+.';
 
 // The line for `ffmpeg -version`'s first line, or null (6.1 or later, or not a release number).
 function ffmpegUnsupported(versionLine) {
@@ -248,7 +248,7 @@ function setupFfmpeg(platform, spawn, env, isRoot, log, allowInstall, resolve) {
   if (ffmpegRuns(spawn, env, find)) {
     return { state: 'installed', line: plan.keg ? 'ffmpeg-full is keg-only: add this to your shell profile so every terminal finds it:\n    export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"' : null };
   }
-  return { state: 'new_shell', line: 'FFmpeg was installed, but this terminal does not see it yet: open a new terminal and run `npx ffmpeg-skill doctor`.' };
+  return { state: 'new_shell', line: 'FFmpeg was installed, but this terminal does not see it yet: open a new terminal and run `cutline doctor`.' };
 }
 
 const SETUP_FLAGS = ['--no-ffmpeg', '--preview'];
@@ -455,13 +455,13 @@ if (setup) {
   console.log('');
   const py = runWithPython([path.join(ROOT, 'scripts', '_contract.py'), 'doctor'], process.platform, spawnSync);
   if (py.missing) {
-    console.error(`error: could not find a Python 3.10+ interpreter (tried: ${py.candidates.join(', ')}). Install Python 3.10+ and run \`npx ffmpeg-skill doctor\`.`);
+    console.error(`error: could not find a Python 3.10+ interpreter (tried: ${py.candidates.join(', ')}). Install Python 3.10+ and run \`cutline doctor\`.`);
     process.exit(127);
   }
   const ready = !failed && !py.error && py.status === 0;
   console.log(ready
     ? '\nDone. Ask your agent things like "make this video 60 seconds and add captions".'
-    : '\nThe skill is installed, but this machine is not ready yet: see the lines above, then run `npx ffmpeg-skill doctor`.');
+    : '\nThe skill is installed, but this machine is not ready yet: see the lines above, then run `cutline doctor`.');
   process.exit(failed ? 1 : (py.error ? 127 : (py.status == null ? 1 : py.status)));
 }
 if (!has('--uninstall')) {

@@ -398,7 +398,7 @@ def usage_log_path() -> Optional[str]:
     if raw != "1":
         return raw if raw not in ("", "0") else None
     base = os.environ.get("LOCALAPPDATA") if os.name == "nt" else os.environ.get("XDG_STATE_HOME")
-    return os.path.join(base or os.path.join(os.path.expanduser("~"), ".local", "state"), "ffmpeg-skill", "usage.jsonl")
+    return os.path.join(base or os.path.join(os.path.expanduser("~"), ".local", "state"), "cutline", "usage.jsonl")
 
 
 def start_usage_record() -> None:

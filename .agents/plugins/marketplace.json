@@ -1,11 +1,11 @@
 {
-  "name": "ffmpeg-skill",
+  "name": "cutline",
   "plugins": [
     {
-      "name": "ffmpeg-skill",
+      "name": "cutline",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/kajisho5/ffmpeg-skill.git",
+        "url": "https://github.com/dom1w0w/ffmpeg-skill.git",
         "path": "ffmpeg-skill",
         "ref": "plugin"
       },
